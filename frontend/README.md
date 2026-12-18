@@ -23,4 +23,4 @@ python -m http.server 3000
 ```
 
 ## Scope status
-This is the shared foundation only. Page adaptation, REGULENS content, UI wiring, visual regression and end-to-end validation are subsequent implementation steps. No deployment is performed from this branch.
+Home page adaptation is now in progress on this branch. The original GP homepage structure and Webflow motion layer are retained, Studio Namma trackers and third-party portfolio media are removed, and the onboarding drawer now creates a REGULENS business profile through the verified FastAPI endpoint. Remaining pages, full six-language UI, Navigator workflow, visual regression and end-to-end validation are still in progress. No deployment is performed from this branch.
