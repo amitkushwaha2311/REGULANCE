@@ -13,6 +13,9 @@
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
       event.stopImmediatePropagation();
+      // The backend requires at least one operating state. The form uses novalidate
+      // to preserve the custom drawer UI, so trigger native constraints explicitly.
+      if (!form.reportValidity()) return;
       if (status) status.textContent = "Creating your business profile…";
       if (submit) { submit.disabled = true; submit.value = "Please wait…"; submit.textContent = "Please wait…"; }
 
