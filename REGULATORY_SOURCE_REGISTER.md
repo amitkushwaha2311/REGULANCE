@@ -1,0 +1,27 @@
+# REGULATORY_SOURCE_REGISTER.md — REGULENS (Phase 2)
+
+**Research Date:** 17 December 2026  
+**Scope:** Authoritative primary & official regulatory sources for FSSAI Licensing/Registration, Packaged Snacks Standards, Labelling, and Special Categories.  
+**Rule:** Third-party blogs are NOT treated as authoritative legal sources; only official FSSAI / Gazette / FoSCoS sources are registered below as binding references.
+
+---
+
+## 1. Master Regulatory Source Register
+
+| Source ID | Exact Title | Document / Notification No. | Publication Date | Effective Date | Version | Official URL | Relevant Provision / Scope | Supersedes / Amends | Last Verified | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **SRC-01** | Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011 (Consolidated) | F.No. 2-15015/30/2010 (base) + Version-III consolidation | 2011-08-01 (base); 2026-12-04 (Version-III) **[VERIFIED in prompt/search]** | 2011-08-05 (base); 2026-04-01 (2026 amdts) | Version-III | https://www.fssai.gov.in | Reg 2.1 (Registration & Licensing), Reg 2.1.13 (Form D-1/D-2 Annual Return), Schedule 1 (Central Licensing), Schedule 4 (Hygiene), Form A & Form B | Consolidated amendments up to Dec 2026 | 2026-12-17 | **VERIFIED** |
+| **SRC-02** | FSSAI Amendment Notification — Revised Turnover Thresholds & Perpetual Validity | F. No. `RCD-01002/1/2021-Regulatory-FSSAI-Part(1)` | 2026-03-10 | 2026-04-01 | 2026 Amendment | https://www.fssai.gov.in | Basic Registration ≤ ₹1.5 Cr; State License > ₹1.5 Cr to ₹50 Cr; Central License > ₹50 Cr; perpetual validity subject to periodic fee & risk-based inspection | Amends 2011 Regulations (supersedes legacy ₹12L / ₹20 Cr thresholds) | 2026-12-17 | **VERIFIED** |
+| **SRC-03** | FoSCoS (Food Safety Compliance System) Eligibility & Document Checklists | FoSCoS Portal (`foscos.fssai.gov.in`) | Ongoing (updated 2026) | 2026-04-01 (aligned) | Live Portal | https://foscos.fssai.gov.in | Kind of Business (KoB) mapping, turnover bands, capacity limits, Form A/Form B mandatory & conditional document checklists | Replaces legacy FLRS | 2026-12-17 | **VERIFIED** |
+| **SRC-04** | Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011 | F.No. 2-15015/30/2010 | 2011-08-01 (consolidated) | 2011-08-05 | Consolidated | https://www.fssai.gov.in | Appendix A (Food Category System: Cat 15.0, 15.1, 15.2), Appendix B (Additives), Reg 2.12.1 (Proprietary Foods) | Base Regulation | 2026-12-17 | **VERIFIED** |
+| **SRC-05** | Food Safety and Standards (Labelling and Display) Regulations, 2020 | F.No. 1-94/FSSAI/SP(Labelling)/2014 | 2020-11-17 | 2021-11-17 (phased) | Base 2020 | https://www.fssai.gov.in | Principal Display Panel, Ingredient list, Nutrition info, Veg/Non-Veg logo, Allergen warning, FSSAI logo & license no., Date marking | Supersedes 2011 Packaging & Labelling Regs (labelling portion) | 2026-12-17 | **VERIFIED** |
+| **SRC-06** | Food Safety and Standards (Labelling and Display) First Amendment Regulations, 2026 | Gazette Notification (2026 First Amendment) | 2026-03-24 | **2027-07-01** *(Future)* | 2026 Amendment | https://www.fssai.gov.in | Minimally processed foods (Reg 5), Non-Retail Container declarations, Small package ≤ 100 sq.cm exemptions | Amends SRC-05 (not yet effective as of 2026-12-17) | 2026-12-17 | **VERIFIED** |
+| **SRC-07** | FSSAI Guidelines for Operations of E-Commerce Food Business Operators | FSSAI E-Commerce Guidelines / Orders | 2017–2024 (active) | Active | Official Guidance | https://www.fssai.gov.in | Inventory vs. Marketplace FBOs (Central License mandatory for platforms); individual marketplace sellers licensed per own scale/premises; 30%/45-day shelf life; PDP display | Clarifies Section 3(n) & Schedule 1 | 2026-12-17 | **VERIFIED** |
+| **SRC-08** | Food Safety and Standards (Health Supplements, Nutraceuticals, FSDU, FSMP, Functional Food & Novel Food) Regulations, 2016 | F.No. 1-4/Nutraceutical/FSSAI-2003 | 2016-12-23 | 2018-01-01 | 2016 (amended) | https://www.fssai.gov.in | Nutraceuticals/Health Supplements mandatory statements ("NOT FOR MEDICINAL USE") & Central License requirement | Base Nutraceutical Regs | 2026-12-17 | **VERIFIED** |
+| **SRC-09** | Food Safety and Standards (Approval for Non-Specified Food and Food Ingredients) Regulations, 2017 | F.No. 1-110(3)/Standards/FSSAI/2014 | 2017-09-11 | 2017-09-11 | 2017 (amended) | https://www.fssai.gov.in | Form-I prior approval dossier for novel/non-specified ingredients lacking History of Safe Use; Central License required post-approval | Base NSF Regs | 2026-12-17 | **VERIFIED** |
+| **SRC-10** | Food Safety and Standards (Packaging) Regulations, 2018 | F.No. 1-95/Stds/Packaging/SP(L&C/A)/FSSAI-2017 | 2018-12-24 | 2019-07-01 | 2018 | https://www.fssai.gov.in | Food-grade packaging material standards, migration limits for plastics/films used in packaged snacks | Supersedes 2011 Packaging Regs (packaging portion) | 2026-12-17 | **PROVISIONAL** *(exact 2026 sub-amendment text requires PDF check)* |
+
+---
+
+## 2. Superseded / Outdated Provisions Explicitly Flagged
+- **Legacy ₹12 Lakh Basic Registration Cap & ₹20 Crore State/Central Cap (Pre-April 2026):** Superseded by **SRC-02** (`RCD-01002/1/2021-Regulatory-FSSAI-Part(1)`, effective `2026-04-01`). REGULENS must never apply the ₹12 lakh cap to post-April 2026 applications and must explicitly flag it as `SUPERSEDED` if referenced by a user.

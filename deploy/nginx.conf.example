@@ -1,0 +1,23 @@
+# Example Main Nginx Configuration (http context)
+# NOT an active production configuration. Validate with: nginx -t -c /path/to/nginx.conf
+
+worker_processes auto;
+
+events {
+    worker_connections 1024;
+}
+
+http {
+    server_tokens off;
+    include       mime.types;
+    default_type  application/octet-stream;
+
+    # Rate limit zone MUST be defined inside the http context
+    limit_req_zone $binary_remote_addr zone=regulens_api:10m rate=60r/m;
+
+    # Trusted proxy topology (example: edge Cloudflare/VPC CIDR only)
+    # set_real_ip_from 10.0.0.0/8;
+    # real_ip_header X-Forwarded-For;
+
+    include /etc/nginx/conf.d/nginx_upload_limits.conf;
+}

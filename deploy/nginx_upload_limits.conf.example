@@ -1,0 +1,47 @@
+# Reverse-Proxy Server Block (Option A: Nginx Terminates TLS)
+# Included inside http {} in deploy/nginx.conf.example.
+# NOT an active production configuration. Do NOT place limit_req_zone inside server {}.
+
+# HTTP -> HTTPS redirect
+server {
+    listen 80;
+    server_name api.regulens.example;
+    server_tokens off;
+    return 301 https://$host$request_uri;
+}
+
+# HTTPS TLS-terminating server
+server {
+    listen 443 ssl http2;
+    server_name api.regulens.example;
+    server_tokens off;
+
+    # TLS Certificate Placeholders (replace with provisioned cert/key on target host)
+    ssl_certificate     /etc/nginx/ssl/regulens.crt.placeholder;
+    ssl_certificate_key /etc/nginx/ssl/regulens.key.placeholder;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    # Slightly above MAX_AUDIO_UPLOAD_BYTES (10 MB) + multipart form overhead
+    client_max_body_size 11m;
+    client_body_timeout 15s;
+    proxy_connect_timeout 5s;
+    proxy_read_timeout 30s;
+    proxy_send_timeout 15s;
+
+    location /api/v1/ {
+        limit_req zone=regulens_api burst=15 nodelay;
+        limit_req_status 429;
+
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        # Overwrite client-supplied X-Real-IP / X-Forwarded-For with edge-verified remote_addr
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location /health/ {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+    }
+}

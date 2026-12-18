@@ -1,0 +1,251 @@
+{
+  "rule_version": {
+    "rule_version_id": "rv_2026_12_17",
+    "rule_engine_version": "1.0.0",
+    "product_category_version": "2026.1",
+    "effective_as_of": "2026-12-17",
+    "changelog": "Initial Phase 4 deterministic FSSAI packaged-snacks corpus (reconciled Phase 3.1)"
+  },
+  "sources": [
+    {
+      "source_id": "SRC-01",
+      "source_version_id": "2026.12.04-v3",
+      "title": "Food Safety and Standards (Licensing and Registration of Food Businesses) Regulations, 2011 (Consolidated Version-III)",
+      "doc_number": "F.No. 2-15015/30/2010",
+      "pub_date": "2026-12-04",
+      "effective_date": "2011-08-05",
+      "url": "https://www.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "ACTIVE",
+      "provisions": [
+        {
+          "provision_id": "SRC-01:SCH1_CENTRAL",
+          "section_ref": "Schedule 1 (Central Licensing Authority)",
+          "text_summary": "General food processing > 2 MT/day, Importers, 100% EOUs, and Multi-State Head Offices require Central License.",
+          "last_verified": "2026-12-17"
+        },
+        {
+          "provision_id": "SRC-01:SCH4_HYGIENE",
+          "section_ref": "Schedule 4 (Sanitary & Hygienic Requirements)",
+          "text_summary": "Mandates potable water, hygienic premises, and food-grade contact surfaces for food manufacturers.",
+          "last_verified": "2026-12-17"
+        },
+        {
+          "provision_id": "SRC-01:REG_2_1_13",
+          "section_ref": "Regulation 2.1.13 (Annual Return Form D-1)",
+          "text_summary": "Licensed manufacturers/importers must file Form D-1 on FoSCoS by May 31 each year.",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-01-LEGACY-12L",
+      "source_version_id": "2011.1-retired",
+      "title": "Legacy Pre-April 2026 Basic Registration Turnover Cap (Rs 12 Lakh)",
+      "doc_number": "F.No. 2-15015/30/2010 (Pre-2026)",
+      "pub_date": "2011-08-01",
+      "effective_date": "2011-08-05",
+      "url": "https://www.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "SUPERSEDED",
+      "provisions": [
+        {
+          "provision_id": "SRC-01-LEGACY:12L",
+          "section_ref": "Superseded Reg 2.1.2 (12 Lakh Cap)",
+          "text_summary": "Legacy Rs 12 lakh cap for Basic Registration; superseded effective 2026-04-01 by SRC-02.",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-02",
+      "source_version_id": "2026.04.01",
+      "title": "FSSAI Amendment Notification — Revised Turnover Thresholds & Perpetual Validity",
+      "doc_number": "F. No. RCD-01002/1/2021-Regulatory-FSSAI-Part(1)",
+      "pub_date": "2026-03-10",
+      "effective_date": "2026-04-01",
+      "url": "https://www.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "ACTIVE",
+      "provisions": [
+        {
+          "provision_id": "SRC-02:TURNOVER_TIERS",
+          "section_ref": "Revised Turnover Thresholds",
+          "text_summary": "Basic Registration <= Rs 1.5 Cr; State License > Rs 1.5 Cr to Rs 50 Cr; Central License > Rs 50 Cr.",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-03",
+      "source_version_id": "2026.1",
+      "title": "FoSCoS Eligibility & Document Checklists",
+      "doc_number": "FoSCoS-2026",
+      "pub_date": "2026-04-01",
+      "effective_date": "2026-04-01",
+      "url": "https://foscos.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "ACTIVE",
+      "provisions": [
+        {
+          "provision_id": "SRC-03:MFG_CAP",
+          "section_ref": "General Food Manufacturing Capacity Bands",
+          "text_summary": "Basic <= 100 kg/day; State 101 kg/day to 2 MT/day; Central > 2 MT/day.",
+          "last_verified": "2026-12-17"
+        },
+        {
+          "provision_id": "SRC-03:FORM_A_DOCS",
+          "section_ref": "Form A Basic Registration Checklist",
+          "text_summary": "Requires Form A, Photo ID, Premises Proof, Food Category list, Schedule 4 declaration.",
+          "last_verified": "2026-12-17"
+        },
+        {
+          "provision_id": "SRC-03:FORM_B_DOCS",
+          "section_ref": "Form B Manufacturing Checklist",
+          "text_summary": "Requires Form B, Blueprint, Machinery/HP list, Water Test Report (if water used), Entity Constitution Proof, Authority Letter (if applicable).",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-04",
+      "source_version_id": "2011.1",
+      "title": "Food Safety and Standards (Food Products Standards and Food Additives) Regulations, 2011",
+      "doc_number": "F.No. 2-15015/30/2010",
+      "pub_date": "2011-08-01",
+      "effective_date": "2011-08-05",
+      "url": "https://www.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "ACTIVE",
+      "provisions": [
+        {
+          "provision_id": "SRC-04:CAT_15",
+          "section_ref": "Appendix A — Category 15.0 / 15.1 / 15.2",
+          "text_summary": "15.1 Ready-to-eat savouries (chips, bhujia, namkeen, gathiya); 15.2 Processed nuts & nut mixtures.",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-06",
+      "source_version_id": "2026.1-future-2027",
+      "title": "Food Safety and Standards (Labelling and Display) First Amendment Regulations, 2026",
+      "doc_number": "Labelling-First-Amendment-2026",
+      "pub_date": "2026-03-24",
+      "effective_date": "2027-07-01",
+      "url": "https://www.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "FUTURE",
+      "provisions": [
+        {
+          "provision_id": "SRC-06:2027_LABELLING",
+          "section_ref": "2026 First Amendment (Effective 2027-07-01)",
+          "text_summary": "Minimally processed foods, NON-RETAIL CONTAINER declaration, <=100 sq.cm small-pack exemptions.",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-07",
+      "source_version_id": "2024.1",
+      "title": "FSSAI Guidelines for Operations of E-Commerce Food Business Operators",
+      "doc_number": "FSSAI-ECommerce-Guidelines",
+      "pub_date": "2017-02-01",
+      "effective_date": "2017-02-01",
+      "url": "https://www.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "ACTIVE",
+      "provisions": [
+        {
+          "provision_id": "SRC-07:ECOM_SELLER",
+          "section_ref": "E-Commerce Platform vs Marketplace Seller",
+          "text_summary": "E-commerce platforms require Central License; individual marketplace sellers are licensed per own scale and premises.",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-08",
+      "source_version_id": "2016.1",
+      "title": "FSS (Health Supplements, Nutraceuticals, FSDU, FSMP, Functional Food & Novel Food) Regulations, 2016",
+      "doc_number": "F.No. 1-4/Nutraceutical/FSSAI-2003",
+      "pub_date": "2016-12-23",
+      "effective_date": "2018-01-01",
+      "url": "https://www.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "ACTIVE",
+      "provisions": [
+        {
+          "provision_id": "SRC-08:NUTRA",
+          "section_ref": "Nutraceuticals & Health Claims",
+          "text_summary": "Botanical extracts and therapeutic/immunity claims fall outside standard snack regulations and require Central License.",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-09",
+      "source_version_id": "2017.1",
+      "title": "FSS (Approval for Non-Specified Food and Food Ingredients) Regulations, 2017",
+      "doc_number": "F.No. 1-110(3)/Standards/FSSAI/2014",
+      "pub_date": "2017-09-11",
+      "effective_date": "2017-09-11",
+      "url": "https://www.fssai.gov.in",
+      "verification_timestamp": "2026-12-17T00:00:00+05:30",
+      "verification_status": "VERIFIED",
+      "superseded_status": "ACTIVE",
+      "provisions": [
+        {
+          "provision_id": "SRC-09:NSF",
+          "section_ref": "Form-I Prior Approval",
+          "text_summary": "Non-specified/novel ingredients require prior FSSAI Form-I scientific approval and Central License.",
+          "last_verified": "2026-12-17"
+        }
+      ]
+    }
+  ],
+  "product_categories": [
+    {
+      "category_code": "15.1",
+      "category_version": "2026.1",
+      "source_id": "SRC-04",
+      "name": "Snacks - potato, cereal, flour or starch-based",
+      "additive_ref": "Appendix B Cat 15.1",
+      "allergen_triggers": ["gluten", "dairy_seasoning", "soy"],
+      "is_special_category": false
+    },
+    {
+      "category_code": "15.2",
+      "category_version": "2026.1",
+      "source_id": "SRC-04",
+      "name": "Processed nuts, including coated nuts and nut mixtures",
+      "additive_ref": "Appendix B Cat 15.2",
+      "allergen_triggers": ["peanuts", "tree_nuts"],
+      "is_special_category": false
+    }
+  ],
+  "required_documents": [
+    {"doc_id": "DOC-01", "provision_id": "SRC-03:FORM_A_DOCS", "name": "Signed Form A / Form B Application", "is_conditional": false, "trigger_expr": {"all_tiers": true}},
+    {"doc_id": "DOC-02", "provision_id": "SRC-03:FORM_A_DOCS", "name": "Photo ID & Passport Photo of Applicant/Signatory", "is_conditional": false, "trigger_expr": {"all_tiers": true}},
+    {"doc_id": "DOC-03", "provision_id": "SRC-03:FORM_A_DOCS", "name": "Premises Possession Proof (Sale Deed / Rent Agreement + Utility Bill)", "is_conditional": false, "trigger_expr": {"all_tiers": true}},
+    {"doc_id": "DOC-04", "provision_id": "SRC-04:CAT_15", "name": "List of Food Categories / Products (Cat 15.1 / 15.2)", "is_conditional": false, "trigger_expr": {"all_tiers": true}},
+    {"doc_id": "DOC-05", "provision_id": "SRC-01:SCH4_HYGIENE", "name": "Schedule 4 Hygiene Declaration", "is_conditional": true, "trigger_expr": {"tier": ["BASIC"]}},
+    {"doc_id": "DOC-06", "provision_id": "SRC-03:FORM_B_DOCS", "name": "Processing Unit Layout / Blueprint (sq.m dimensions)", "is_conditional": false, "trigger_expr": {"tier": ["STATE", "CENTRAL"]}},
+    {"doc_id": "DOC-07", "provision_id": "SRC-03:FORM_B_DOCS", "name": "List of Equipment & Machinery (Count, Capacity, HP)", "is_conditional": false, "trigger_expr": {"tier": ["STATE", "CENTRAL"]}},
+    {"doc_id": "DOC-08", "provision_id": "SRC-03:FORM_B_DOCS", "name": "Water Potability Test Report (Chemical & Bacteriological)", "is_conditional": true, "trigger_expr": {"tier": ["STATE", "CENTRAL"], "uses_water": true}},
+    {"doc_id": "DOC-09", "provision_id": "SRC-03:FORM_B_DOCS", "name": "Authority Letter / Board Resolution Nominating Responsible Person", "is_conditional": true, "trigger_expr": {"tier": ["STATE", "CENTRAL"], "entity_type": ["PARTNERSHIP", "PVT_LTD", "LLP", "COOP"]}},
+    {"doc_id": "DOC-10", "provision_id": "SRC-03:FORM_B_DOCS", "name": "Proprietorship Declaration / Affidavit", "is_conditional": true, "trigger_expr": {"tier": ["STATE", "CENTRAL"], "entity_type": ["PROPRIETORSHIP"]}},
+    {"doc_id": "DOC-11", "provision_id": "SRC-03:FORM_B_DOCS", "name": "Registered Partnership Deed", "is_conditional": true, "trigger_expr": {"tier": ["STATE", "CENTRAL"], "entity_type": ["PARTNERSHIP"]}},
+    {"doc_id": "DOC-12", "provision_id": "SRC-03:FORM_B_DOCS", "name": "Certificate of Incorporation + MoA & AoA", "is_conditional": true, "trigger_expr": {"tier": ["STATE", "CENTRAL"], "entity_type": ["PVT_LTD", "LLP"]}},
+    {"doc_id": "DOC-13", "provision_id": "SRC-01:SCH1_CENTRAL", "name": "Import Export Code (IEC) & Import/Export Docs", "is_conditional": true, "trigger_expr": {"import_export": true}},
+    {"doc_id": "DOC-14", "provision_id": "SRC-03:FORM_B_DOCS", "name": "Local Municipality / PCB NOC (if applicable)", "is_conditional": true, "trigger_expr": {"tier": ["STATE", "CENTRAL"], "local_noc_required": "CONDITIONAL"}}
+  ]
+}
