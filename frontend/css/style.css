@@ -280,45 +280,6 @@ a, button, [role="button"], input[type="submit"], input[type="button"], .link, [
 }
 
 /* ==========================================================================
-   AWWWARDS RIBBON
-   ========================================================================== */
-
-.ribbon {
-  position: fixed;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
-  z-index: 990;
-  transition: opacity 0.3s ease;
-}
-
-.ribbon a {
-  display: block;
-}
-
-.ribbon svg {
-  display: block;
-}
-
-.ribbon .ribbon_dark {
-  display: block;
-}
-
-.ribbon .ribbon_light {
-  display: none;
-}
-
-[data-theme="dark"] .ribbon .ribbon_dark,
-html.is-dark .ribbon .ribbon_dark {
-  display: none;
-}
-
-[data-theme="dark"] .ribbon .ribbon_light,
-html.is-dark .ribbon .ribbon_light {
-  display: block;
-}
-
-/* ==========================================================================
    FIXED NAVIGATION (TOP & BOTTOM)
    ========================================================================== */
 
