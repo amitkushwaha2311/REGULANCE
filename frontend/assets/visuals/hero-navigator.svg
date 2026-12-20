@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="REGULENS Voice-First Evidence-First Regulatory Navigator">
+  <title>REGULENS Voice-First Evidence-First Regulatory Navigator</title>
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111111" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#ECECEC"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+
+
+  <rect x="60" y="56" width="680" height="388" rx="4" fill="#F8F8F8" stroke="#111111" stroke-width="2"/>
+  <rect x="60" y="56" width="680" height="44" fill="#111111"/>
+  <text x="84" y="83" fill="#FFFFFF" font-family="monospace" font-size="14" font-weight="700" letter-spacing="2">REGULENS // FSSAI PATHWAY NAVIGATOR</text>
+  <circle cx="708" cy="78" r="7" fill="#2563EB"/>
+  <!-- Left: Voice Waveform -->
+  <rect x="88" y="128" width="200" height="160" fill="#ECECEC" stroke="#111111" stroke-width="1.5"/>
+  <text x="104" y="152" fill="#111111" font-family="monospace" font-size="11" font-weight="700">01. MULTILINGUAL INPUT</text>
+  <rect x="112" y="198" width="10" height="36" fill="#111111"/>
+  <rect x="130" y="180" width="10" height="72" fill="#2563EB"/>
+  <rect x="148" y="190" width="10" height="52" fill="#111111"/>
+  <rect x="166" y="170" width="10" height="92" fill="#2563EB"/>
+  <rect x="184" y="186" width="10" height="60" fill="#111111"/>
+  <rect x="202" y="196" width="10" height="40" fill="#111111"/>
+  <rect x="220" y="182" width="10" height="68" fill="#2563EB"/>
+  <rect x="238" y="200" width="10" height="32" fill="#111111"/>
+  <!-- Center: Deterministic Engine -->
+  <rect x="316" y="128" width="188" height="160" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text x="332" y="152" fill="#111111" font-family="monospace" font-size="11" font-weight="700">02. RULE ENGINE</text>
+  <line x1="332" y1="176" x2="488" y2="176" stroke="#111111" stroke-width="1.5"/>
+  <rect x="332" y="192" width="156" height="22" fill="#ECECEC"/>
+  <text x="340" y="207" fill="#111111" font-family="monospace" font-size="11">FORM A // FORM B</text>
+  <rect x="332" y="224" width="156" height="22" fill="#2563EB"/>
+  <text x="340" y="239" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">EVIDENCE LOCKED</text>
+  <!-- Right: Readiness -->
+  <rect x="532" y="128" width="180" height="160" fill="#111111"/>
+  <text x="548" y="152" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="700">03. READINESS</text>
+  <rect x="548" y="176" width="148" height="8" fill="#2563EB"/>
+  <rect x="548" y="196" width="120" height="8" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="548" y="216" width="136" height="8" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="548" y="236" width="96" height="8" fill="#FFFFFF" fill-opacity="0.4"/>
+  <!-- Bottom bar -->
+  <rect x="88" y="314" width="624" height="96" fill="#ECECEC" stroke="#111111" stroke-width="1.5"/>
+  <text x="108" y="350" fill="#111111" font-family="sans-serif" font-size="22" font-weight="800">UNDERSTAND. DETERMINE. PROVE.</text>
+  <text x="108" y="382" fill="#2563EB" font-family="monospace" font-size="12" font-weight="700">PACKAGED SNACKS MSMEs • 6 LANGUAGES • FAIL-CLOSED UQ-01</text>
+        
+</svg>

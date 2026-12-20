@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="FSSAI State and Central Food Licensing Form B Visual">
+  <title>FSSAI State and Central Food Licensing Form B Visual</title>
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111111" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#ECECEC"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+
+
+  <rect x="90" y="56" width="620" height="388" fill="#F9F9F9" stroke="#111111" stroke-width="2.5"/>
+  <rect x="90" y="56" width="620" height="58" fill="#2563EB"/>
+  <text x="120" y="92" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="800">FORM B — STATE &amp; CENTRAL LICENSING</text>
+  <!-- State Licence Column -->
+  <rect x="120" y="140" width="265" height="270" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text x="142" y="176" fill="#111111" font-family="sans-serif" font-size="20" font-weight="800">STATE LICENCE</text>
+  <rect x="142" y="194" width="220" height="34" fill="#ECECEC"/>
+  <text x="154" y="216" fill="#111111" font-family="monospace" font-size="12" font-weight="700">₹1.5 Cr – ₹50 Cr BAND</text>
+  <text x="142" y="260" fill="#111111" font-family="monospace" font-size="11">• SINGLE-STATE MANUFACTURING</text>
+  <text x="142" y="286" fill="#111111" font-family="monospace" font-size="11">• CAPACITY CHECK REQUIRED</text>
+  <text x="142" y="312" fill="#2563EB" font-family="monospace" font-size="11" font-weight="700">• UQ-01 GUARD ACTIVE</text>
+  <rect x="142" y="346" width="220" height="40" fill="#111111"/>
+  <text x="174" y="371" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">FORM B // STATE</text>
+  <!-- Central Licence Column -->
+  <rect x="415" y="140" width="265" height="270" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text x="437" y="176" fill="#111111" font-family="sans-serif" font-size="20" font-weight="800">CENTRAL LICENCE</text>
+  <rect x="437" y="194" width="220" height="34" fill="#2563EB"/>
+  <text x="449" y="216" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">&gt; ₹50 Cr OR SPECIAL</text>
+  <text x="437" y="260" fill="#111111" font-family="monospace" font-size="11">• MULTI-STATE OPERATIONS</text>
+  <text x="437" y="286" fill="#111111" font-family="monospace" font-size="11">• IMPORT / EXPORT UNITS</text>
+  <text x="437" y="312" fill="#111111" font-family="monospace" font-size="11">• SCHEDULE 1 TRIGGERS</text>
+  <rect x="437" y="346" width="220" height="40" fill="#111111"/>
+  <text x="462" y="371" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">FORM B // CENTRAL</text>
+        
+</svg>

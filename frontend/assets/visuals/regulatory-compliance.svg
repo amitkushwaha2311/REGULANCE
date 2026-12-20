@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Deterministic Regulatory Compliance Engine Visual">
+  <title>Deterministic Regulatory Compliance Engine Visual</title>
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111111" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#ECECEC"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+
+
+  <rect x="80" y="60" width="640" height="380" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text x="116" y="104" fill="#111111" font-family="sans-serif" font-size="22" font-weight="800">DETERMINISTIC RULE PRECEDENCE (P1–P6)</text>
+  <line x1="116" y1="124" x2="684" y2="124" stroke="#111111" stroke-width="2"/>
+  <rect x="116" y="150" width="164" height="104" fill="#ECECEC" stroke="#111111" stroke-width="2"/>
+  <text x="132" y="182" fill="#111111" font-family="monospace" font-size="12" font-weight="700">P1–P3 OVERRIDES</text>
+  <text x="132" y="210" fill="#111111" font-family="monospace" font-size="11">MULTI-STATE</text>
+  <text x="132" y="232" fill="#111111" font-family="monospace" font-size="11">IMPORT / EXPORT</text>
+  <rect x="318" y="150" width="164" height="104" fill="#2563EB"/>
+  <text x="334" y="182" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">P4 CAPACITY</text>
+  <text x="334" y="210" fill="#FFFFFF" font-family="monospace" font-size="11">2 MT/DAY CONFLICT</text>
+  <text x="334" y="232" fill="#FFFFFF" font-family="monospace" font-size="11">FAIL-CLOSED UQ-01</text>
+  <rect x="520" y="150" width="164" height="104" fill="#111111"/>
+  <text x="536" y="182" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">P5–P6 BANDS</text>
+  <text x="536" y="210" fill="#FFFFFF" font-family="monospace" font-size="11">TURNOVER TIERS</text>
+  <text x="536" y="232" fill="#FFFFFF" font-family="monospace" font-size="11">NO LLM DECISIONS</text>
+  <rect x="116" y="284" width="568" height="118" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+  <text x="138" y="324" fill="#111111" font-family="sans-serif" font-size="18" font-weight="800">100% REPRODUCIBLE EVALUATION TRAIL</text>
+  <text x="138" y="356" fill="#2563EB" font-family="monospace" font-size="12" font-weight="700">EVERY DECISION LINKED TO RULE VERSION &amp; SOURCE DATE</text>
+        
+</svg>

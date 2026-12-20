@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Mock Application Readiness Package Visual">
+  <title>Mock Application Readiness Package Visual</title>
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111111" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#ECECEC"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+
+
+  <rect x="95" y="60" width="610" height="380" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <text x="130" y="108" fill="#111111" font-family="sans-serif" font-size="22" font-weight="800">MOCK APPLICATION READINESS</text>
+  <rect x="130" y="136" width="540" height="64" fill="#ECECEC" stroke="#111111" stroke-width="1.5"/>
+  <text x="154" y="174" fill="#111111" font-family="monospace" font-size="13" font-weight="700">PREPARED FIELDS: FORM A / FORM B PAYLOAD</text>
+  <rect x="130" y="220" width="540" height="64" fill="#ECECEC" stroke="#111111" stroke-width="1.5"/>
+  <text x="154" y="258" fill="#111111" font-family="monospace" font-size="13" font-weight="700">CHECKLIST STATUS: 5-STATE VERIFICATION</text>
+  <rect x="130" y="308" width="540" height="90" fill="#111111"/>
+  <text x="154" y="346" fill="#2563EB" font-family="monospace" font-size="13" font-weight="700">BOUNDARY NOTICE</text>
+  <text x="154" y="374" fill="#FFFFFF" font-family="monospace" font-size="12">MOCK PREPARATION ONLY — NO REAL FOSCOS FILING</text>
+        
+</svg>

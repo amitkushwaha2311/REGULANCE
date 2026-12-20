@@ -485,8 +485,8 @@ function initIntroHoverMedia() {
   if (!popup || !popupImg || !triggers.length) return;
 
   const images = {
-    detail: ['assets/regulens-editorial.svg'],
-    playground: ['assets/regulens-editorial.svg']
+    detail: ['assets/visuals/evidence-verification.svg'],
+    playground: ['assets/visuals/regulatory-compliance.svg']
   };
 
   let cycleInterval;
