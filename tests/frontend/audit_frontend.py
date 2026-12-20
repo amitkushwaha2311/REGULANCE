@@ -1,6 +1,7 @@
-"""Reproducible static audit for REGULENS frontend (Phase 2.1.3).
+"""Reproducible static audit for REGULENS frontend.
 
 Scans all 26 HTML files, 3 CSS files, and 4 JS files under `frontend/`.
+Uses `html.parser.HTMLParser` for structural HTML checks.
 Run from repository root:
     python tests/frontend/audit_frontend.py
 """
@@ -11,11 +12,54 @@ import json
 import re
 import subprocess
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 FE = ROOT / "frontend"
+
+
+class StructuralHTMLAuditor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: set[str] = set()
+        self.links: list[str] = []
+        self.fragment_hrefs: list[str] = []
+        self.has_form: bool = False
+        self.in_title: bool = False
+        self.title_parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = dict(attrs)
+        el_id = attr_map.get("id")
+        if el_id:
+            self.ids.add(el_id)
+
+        if tag == "form":
+            self.has_form = True
+        elif tag == "title":
+            self.in_title = True
+
+        for key in ("href", "src"):
+            val = attr_map.get(key)
+            if val is not None:
+                val = val.strip()
+                self.links.append(val)
+                if key == "href" and val.startswith("#") and len(val) > 1:
+                    self.fragment_hrefs.append(val[1:])
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title_parts.append(data)
+
+    @property
+    def title(self) -> str:
+        return "".join(self.title_parts).strip()
 
 
 def main() -> int:
@@ -46,6 +90,10 @@ def main() -> int:
         "org_json_ld": re.compile(r'"@type"\s*:\s*"Organization"', re.IGNORECASE),
         "video_or_iframe": re.compile(r"<(?:video|iframe)\b", re.IGNORECASE),
         "href_hash": re.compile(r'href="#"', re.IGNORECASE),
+        "misleading_contact_claim": re.compile(
+            r"Your submission has been received|Thank<span class=\"success_visual\"></span>you!",
+            re.IGNORECASE,
+        ),
         "studio_or_webflow_claims": re.compile(
             r"creative studio|Paris,\s*Barcelona|Paris,\s*France|Los Angeles,\s*CA|"
             r"Barcelona,\s*Spain|Hong Kong,\s*China|Chuck Norris|studio REGULENS|"
@@ -80,21 +128,25 @@ def main() -> int:
                     failures[k].append(f"{rel}:{i}: {snippet}")
 
         if f.suffix == ".html":
-            title_m = re.search(r"<title>(.*?)</title>", text, re.IGNORECASE | re.DOTALL)
-            if not title_m or not title_m.group(1).strip() or "namma" in title_m.group(1).lower():
+            parser = StructuralHTMLAuditor()
+            parser.feed(text)
+
+            if not parser.title or "namma" in parser.title.lower():
                 empty_titles.append(rel)
 
-            ids = set(re.findall(r'\bid="([^"]+)"', text))
-            for m in re.finditer(r'href="#([^"]+)"', text):
-                frag = m.group(1)
-                if frag not in ids:
+            for frag in parser.fragment_hrefs:
+                if frag not in parser.ids:
                     fragment_mismatches.append(f"{rel}: #{frag}")
 
-            if 'id="contact"' not in text or "<form" not in text or 'id="closeForm"' not in text:
+            if (
+                "contact" not in parser.ids
+                or not parser.has_form
+                or "closeForm" not in parser.ids
+                or "closeForm2" not in parser.ids
+            ):
                 missing_contact_form.append(rel)
 
-            for attr_m in re.finditer(r'(?:href|src)\s*=\s*"([^"]+)"', text):
-                val = attr_m.group(1).strip()
+            for val in parser.links:
                 if not val or val.startswith(("#", "http://", "https://", "data:", "javascript:")):
                     continue
                 clean_val = unquote(val.split("#")[0].split("?")[0])
@@ -118,24 +170,31 @@ def main() -> int:
     print(f"BROKEN_INTERNAL_LINKS={len(broken_links)}", broken_links)
     print(f"MISSING_LOCAL_ASSETS={len(missing_assets)}", missing_assets)
 
-    # Check contact submission truthfulness in main.js
+    # Verify truthful contact handler, reset, and duplicate-submit guard in main.js
     main_js = (FE / "js" / "main.js").read_text(encoding="utf-8")
-    contact_truthful = (
-        "Prototype Notice" in main_js
-        and "No message was transmitted" in main_js
-        and "isSubmitting" in main_js
+    contact_handler_ok = all(
+        token in main_js
+        for token in (
+            "e.preventDefault()",
+            "Prototype Notice — Not Sent",
+            "No message was transmitted",
+            "form.reset()",
+            "isSubmitting",
+            "submitBtn.disabled = true",
+        )
     )
-    print(f"CONTACT_SUBMISSION_TRUTHFUL={contact_truthful}")
+    print(f"CONTACT_HANDLER_VERIFIED={contact_handler_ok}")
 
     # Check 14 localization IDs in approach.html
-    approach_text = (FE / "approach.html").read_text(encoding="utf-8")
+    approach_parser = StructuralHTMLAuditor()
+    approach_parser.feed((FE / "approach.html").read_text(encoding="utf-8"))
     expected_ids = [
         "regLblActiveCtx", "regLblBizName", "regLblBizState", "regLblBizEntity",
         "regBtnCreateBiz", "regLblUtterance", "regTextLimitationNote", "regLblAudio",
         "regLblFactKey", "regLblFactVal", "regBtnAddFact", "regHeadingFacts",
         "regLblDocUpload", "regLblEscNotes",
     ]
-    missing_ids = [i for i in expected_ids if f'id="{i}"' not in approach_text]
+    missing_ids = [i for i in expected_ids if i not in approach_parser.ids]
     print(f"MISSING_APPROACH_IDS={len(missing_ids)}", missing_ids)
 
     # Check JS syntax with node --check
@@ -190,7 +249,7 @@ console.log(JSON.stringify({
         + len(missing_assets)
         + len(missing_ids)
         + js_failures
-        + (0 if contact_truthful else 1)
+        + (0 if contact_handler_ok else 1)
         + (0 if ui_ok else 1)
     )
     if total_fail > 0:

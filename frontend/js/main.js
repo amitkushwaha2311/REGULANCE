@@ -261,6 +261,7 @@ function initContactDrawer() {
   }
 
   function openDrawer() {
+    if (form) form.reset();
     if (formBlock) formBlock.style.display = '';
     if (successBlock) successBlock.classList.remove('is-visible');
     if (submitBtn) submitBtn.disabled = false;
@@ -272,6 +273,7 @@ function initContactDrawer() {
   function closeDrawer() {
     contactDrawer.classList.remove('is-open');
     document.body.style.overflow = '';
+    if (form) form.reset();
     if (formBlock) formBlock.style.display = '';
     if (successBlock) successBlock.classList.remove('is-visible');
     if (submitBtn) submitBtn.disabled = false;
