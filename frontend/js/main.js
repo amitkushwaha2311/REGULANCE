@@ -237,12 +237,12 @@ function initNavigation() {
    ========================================================================== */
 
 function initContactDrawer() {
-  const contactDrawer = document.getElementById('contactDrawer');
-  const openButtons = document.querySelectorAll('[data-open-contact], #openContact, .contact-trigger');
+  const contactDrawer = document.getElementById('contactDrawer') || document.getElementById('contact') || document.querySelector('.section_contact');
+  const openButtons = document.querySelectorAll('[data-open-contact], #openContact, #openForm, .contact-trigger, a[href="#contact"], .nav-top_right .link, [data-cursor-hover="Let\'s talk"]');
   const closeButton = document.getElementById('closeForm');
   const continueButton = document.getElementById('closeForm2');
   const contactOverlay = document.querySelector('.contact_overlay');
-  const form = document.getElementById('contactForm');
+  const form = document.getElementById('contactForm') || document.getElementById('wf-form-Contact-Form');
   const formBlock = document.querySelector('.contact_form-block');
   const successBlock = document.querySelector('.contact_success');
 
@@ -259,14 +259,38 @@ function initContactDrawer() {
   }
 
   openButtons.forEach(btn => {
+    if (btn.tagName !== 'A' && btn.tagName !== 'BUTTON') {
+      if (!btn.hasAttribute('tabindex')) btn.setAttribute('tabindex', '0');
+      if (!btn.hasAttribute('role')) btn.setAttribute('role', 'button');
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDrawer();
+        }
+      });
+    }
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       openDrawer();
     });
   });
 
-  if (closeButton) closeButton.addEventListener('click', closeDrawer);
-  if (continueButton) continueButton.addEventListener('click', closeDrawer);
+  if (closeButton) {
+    closeButton.setAttribute('tabindex', '0');
+    closeButton.setAttribute('role', 'button');
+    closeButton.addEventListener('click', closeDrawer);
+    closeButton.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeDrawer(); }
+    });
+  }
+  if (continueButton) {
+    continueButton.setAttribute('tabindex', '0');
+    continueButton.setAttribute('role', 'button');
+    continueButton.addEventListener('click', closeDrawer);
+    continueButton.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeDrawer(); }
+    });
+  }
   if (contactOverlay) contactOverlay.addEventListener('click', closeDrawer);
 
   window.addEventListener('keydown', (e) => {
@@ -304,11 +328,11 @@ function initContactDrawer() {
 
 function initLiveClocks() {
   const clocks = [
-    { id: 'timeSwitch1', tz: 'Europe/Paris' },
-    { id: 'timeSwitch2', tz: 'America/Los_Angeles' },
-    { id: 'timeSwitch3', tz: 'Europe/Madrid' },
-    { id: 'timeSwitch4', tz: 'Asia/Hong_Kong' },
-    { id: 'timeSwitch5', tz: 'Europe/Paris' }
+    { id: 'timeSwitch1', tz: 'Asia/Kolkata' },
+    { id: 'timeSwitch2', tz: 'Asia/Kolkata' },
+    { id: 'timeSwitch3', tz: 'Asia/Kolkata' },
+    { id: 'timeSwitch4', tz: 'Asia/Kolkata' },
+    { id: 'timeSwitch5', tz: 'Asia/Kolkata' }
   ];
 
   function updateTimes() {
