@@ -260,12 +260,26 @@ function initContactDrawer() {
     formBlock.insertBefore(note, formBlock.firstChild);
   }
 
-  function openDrawer() {
+  const badges = document.querySelectorAll('.contact_radio_badge');
+
+  function resetContactState() {
     if (form) form.reset();
+    badges.forEach(b => {
+      b.classList.remove('is-selected');
+      const r = b.querySelector('input[type="radio"]');
+      if (r) r.checked = false;
+    });
+    document.querySelectorAll('.w-radio-input').forEach(el => {
+      el.classList.remove('w--redirected-checked');
+    });
     if (formBlock) formBlock.style.display = '';
     if (successBlock) successBlock.classList.remove('is-visible');
     if (submitBtn) submitBtn.disabled = false;
     isSubmitting = false;
+  }
+
+  function openDrawer() {
+    resetContactState();
     contactDrawer.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
@@ -273,11 +287,7 @@ function initContactDrawer() {
   function closeDrawer() {
     contactDrawer.classList.remove('is-open');
     document.body.style.overflow = '';
-    if (form) form.reset();
-    if (formBlock) formBlock.style.display = '';
-    if (successBlock) successBlock.classList.remove('is-visible');
-    if (submitBtn) submitBtn.disabled = false;
-    isSubmitting = false;
+    resetContactState();
   }
 
   openButtons.forEach(btn => {
@@ -321,15 +331,17 @@ function initContactDrawer() {
     }
   });
 
-  // Radio button pills
-  const badges = document.querySelectorAll('.contact_radio_badge');
+  // Radio button pills (keep native radio input and visual .is-selected in sync)
   badges.forEach(badge => {
-    badge.addEventListener('click', () => {
+    const syncBadge = () => {
       badges.forEach(b => b.classList.remove('is-selected'));
       badge.classList.add('is-selected');
       const radio = badge.querySelector('input[type="radio"]');
       if (radio) radio.checked = true;
-    });
+    };
+    badge.addEventListener('click', syncBadge);
+    const radio = badge.querySelector('input[type="radio"]');
+    if (radio) radio.addEventListener('change', syncBadge);
   });
 
   // Form Submission (truthful prototype-only handler; no backend delivery endpoint exists)

@@ -95,7 +95,7 @@ def main() -> int:
             re.IGNORECASE,
         ),
         "studio_or_webflow_claims": re.compile(
-            r"creative studio|Paris,\s*Barcelona|Paris,\s*France|Los Angeles,\s*CA|"
+            r"creative studio|experts in branding|Paris,\s*Barcelona|Paris,\s*France|Los Angeles,\s*CA|"
             r"Barcelona,\s*Spain|Hong Kong,\s*China|Chuck Norris|studio REGULENS|"
             r"Big project\?\s*Crazy thought|clean Webflow|Webflow\s*:\s*The Ultimate Guide|"
             r"certified Webflow|Webflow Partner|Webflow Enterprise|Webflow Marketplace",
@@ -179,6 +179,7 @@ def main() -> int:
             "Prototype Notice — Not Sent",
             "No message was transmitted",
             "form.reset()",
+            "b.classList.remove('is-selected')",
             "isSubmitting",
             "submitBtn.disabled = true",
         )
