@@ -1,5 +1,5 @@
 /* ==========================================================================
-   STUDIO NAMMA - MAIN JAVASCRIPT ENGINE
+   REGULENS - MAIN JAVASCRIPT ENGINE
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -399,16 +399,8 @@ function initIntroHoverMedia() {
   if (!popup || !popupImg || !triggers.length) return;
 
   const images = {
-    detail: [
-      'https://cdn.prod.website-files.com/679cb9cacf00799ba4b4c985/68d143844e199c5fe25893c6_Details%201.webp',
-      'https://cdn.prod.website-files.com/679cb9cacf00799ba4b4c985/68d14384921ac39670293bad_Details2.webp',
-      'https://cdn.prod.website-files.com/679cb9cacf00799ba4b4c985/68d14384e95f535d6ce77d4f_Details3.webp'
-    ],
-    playground: [
-      'https://cdn.prod.website-files.com/679cb9cacf00799ba4b4c985/68d1446a128c7643746e47f9_Playground1.webp',
-      'https://cdn.prod.website-files.com/679cb9cacf00799ba4b4c985/68d1446a83ac058871c1ccfc_Playground2.webp',
-      'https://cdn.prod.website-files.com/679cb9cacf00799ba4b4c985/68d1446a3ce130a222671480_Playground3.webp'
-    ]
+    detail: ['assets/regulens-editorial.svg'],
+    playground: ['assets/regulens-editorial.svg']
   };
 
   let cycleInterval;
