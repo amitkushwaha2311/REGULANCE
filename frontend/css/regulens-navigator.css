@@ -1,0 +1,222 @@
+/* REGULENS Navigator Styles — Strictly inherits GP Design System Variables */
+
+.reg-nav-section {
+  padding: 4rem 2.5rem 6rem;
+  border-top: 1px solid var(--border);
+}
+
+.reg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.reg-panel {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.reg-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.reg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.reg-pill.is-blue {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.reg-pill.is-warn {
+  border-color: #b45309;
+  color: #b45309;
+}
+
+.reg-pill.is-ok {
+  border-color: #15803d;
+  color: #15803d;
+}
+
+.reg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.reg-btn:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--background);
+}
+
+.reg-btn.is-primary {
+  background: var(--text);
+  color: var(--background);
+}
+
+.reg-btn.is-primary:hover:not(:disabled) {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.reg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.reg-field {
+  margin-bottom: 1.15rem;
+}
+
+.reg-field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+  opacity: 0.85;
+}
+
+.reg-input,
+.reg-select,
+.reg-textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.reg-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.reg-lang-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.reg-lang-btn {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--pill-bg);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.reg-lang-btn.is-active {
+  background: var(--text);
+  color: var(--background);
+  border-color: var(--text);
+}
+
+.reg-history {
+  max-height: 280px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.reg-history-item {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  word-break: break-word;
+}
+
+.reg-history-item:last-child {
+  border-bottom: none;
+}
+
+.reg-fact-row,
+.reg-doc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.reg-fact-row:last-child,
+.reg-doc-row:last-child {
+  border-bottom: none;
+}
+
+.reg-disclaimer {
+  border: 1px solid var(--text);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.reg-error-banner {
+  border: 1px solid #b91c1c;
+  color: #b91c1c;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.reg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+@media (max-width: 991px) {
+  .reg-nav-section {
+    padding: 3rem 1.25rem 4rem;
+  }
+  .reg-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 479px) {
+  .reg-panel {
+    padding: 1.25rem;
+  }
+}
