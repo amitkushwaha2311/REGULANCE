@@ -245,10 +245,26 @@ function initContactDrawer() {
   const form = document.getElementById('contactForm') || document.getElementById('wf-form-Contact-Form');
   const formBlock = document.querySelector('.contact_form-block');
   const successBlock = document.querySelector('.contact_success');
+  const submitBtn = form ? form.querySelector('input[type="submit"], button[type="submit"]') : null;
+  let isSubmitting = false;
 
   if (!contactDrawer) return;
 
+  // Clearly label the contact drawer as a UI prototype (no backend contact endpoint exists)
+  if (formBlock && !formBlock.querySelector('.reg-contact-demo-note')) {
+    const note = document.createElement('p');
+    note.className = 'reg-contact-demo-note text-mono is-smaller';
+    note.style.marginBottom = '1rem';
+    note.style.opacity = '0.85';
+    note.textContent = 'Prototype / Demo Form: No backend contact delivery endpoint is configured; submissions are not transmitted.';
+    formBlock.insertBefore(note, formBlock.firstChild);
+  }
+
   function openDrawer() {
+    if (formBlock) formBlock.style.display = '';
+    if (successBlock) successBlock.classList.remove('is-visible');
+    if (submitBtn) submitBtn.disabled = false;
+    isSubmitting = false;
     contactDrawer.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
@@ -256,6 +272,10 @@ function initContactDrawer() {
   function closeDrawer() {
     contactDrawer.classList.remove('is-open');
     document.body.style.overflow = '';
+    if (formBlock) formBlock.style.display = '';
+    if (successBlock) successBlock.classList.remove('is-visible');
+    if (submitBtn) submitBtn.disabled = false;
+    isSubmitting = false;
   }
 
   openButtons.forEach(btn => {
@@ -310,13 +330,41 @@ function initContactDrawer() {
     });
   });
 
-  // Form Submission
+  // Form Submission (truthful prototype-only handler; no backend delivery endpoint exists)
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (formBlock && successBlock) {
-        formBlock.style.display = 'none';
-        successBlock.classList.add('is-visible');
+      if (isSubmitting) return;
+      if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+        if (typeof form.reportValidity === 'function') form.reportValidity();
+        return;
+      }
+      isSubmitting = true;
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        if (formBlock && successBlock) {
+          const titleEl = successBlock.querySelector('.heading-style-h2');
+          if (titleEl) {
+            titleEl.textContent = 'Prototype Notice — Not Sent';
+          }
+          let detailEl = successBlock.querySelector('.reg-contact-proto-detail');
+          if (!detailEl) {
+            detailEl = document.createElement('p');
+            detailEl.className = 'reg-contact-proto-detail text-mono is-smaller';
+            detailEl.style.marginTop = '0.75rem';
+            detailEl.style.maxWidth = '38ch';
+            const wrapper = successBlock.querySelector('.contact_success_wrapper') || successBlock;
+            wrapper.appendChild(detailEl);
+          }
+          detailEl.textContent =
+            'No message was transmitted. This contact drawer is a UI prototype with no backend delivery endpoint. Use the REGULENS Navigator for FSSAI evaluation and escalation.';
+          formBlock.style.display = 'none';
+          successBlock.classList.add('is-visible');
+        }
+      } catch (_err) {
+        isSubmitting = false;
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
   }
