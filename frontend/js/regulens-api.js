@@ -224,4 +224,39 @@
   };
 
   global.RegulensAPI = RegulensAPI;
+  global.RegulensApiError = RegulensApiError;
+
+  // Bind Contact Drawer open/close reliably on any page loading regulens-api.js
+  if (global.document) {
+    const bindContact = function () {
+      const drawer = global.document.getElementById('contact') || global.document.querySelector('.section_contact');
+      if (!drawer) return;
+      const openDrawer = function (e) {
+        if (e) e.preventDefault();
+        drawer.style.display = 'block';
+        drawer.classList.add('is-open');
+        global.document.body.style.overflow = 'hidden';
+      };
+      const closeDrawer = function () {
+        drawer.classList.remove('is-open');
+        drawer.style.display = 'none';
+        global.document.body.style.overflow = '';
+      };
+      global.document.querySelectorAll('.nav-top_right .link, #openForm, a[href="#contact"], [data-cursor-hover="Let\'s talk"]').forEach(function (el) {
+        el.addEventListener('click', openDrawer);
+      });
+      const closeBtn = global.document.getElementById('closeForm');
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      const overlay = drawer.querySelector('.contact_background');
+      if (overlay) overlay.addEventListener('click', closeDrawer);
+      global.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+      });
+    };
+    if (global.document.readyState === 'loading') {
+      global.document.addEventListener('DOMContentLoaded', bindContact);
+    } else {
+      bindContact();
+    }
+  }
 })(window);

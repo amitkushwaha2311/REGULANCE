@@ -355,7 +355,7 @@
     } else {
       state.error = String(err.message || err);
     }
-    const box = document.getElementById('regErrorBox');
+    const box = document.getElementById('regErrorBanner') || document.getElementById('regErrorBox');
     if (box) {
       box.style.display = state.error ? 'block' : 'none';
       box.textContent = state.error || '';
@@ -387,6 +387,8 @@
       const el = document.getElementById(id);
       if (el) el.setAttribute(attr, t(key));
     };
+    setText('regNavTitle', 'title');
+    setText('regNavSubtitle', 'subtitle');
     setText('regHeroTitle', 'title');
     setText('regHeroSub', 'subtitle');
     setText('regLblActiveCtx', 'activeCtx');
@@ -410,6 +412,7 @@
     setText('regBtnAddFact', 'btnAddFact');
     setText('regHeadingFacts', 'factsHeading');
     setText('regRunEvalBtn', 'btnRunEval');
+    setText('regRunEvalBtn2', 'btnRunEval');
     setText('regHeadingEval', 'evalTitle');
     setText('regHeadingDocs', 'docsTitle');
     setText('regLblDocUpload', 'lblDocUpload');
@@ -420,22 +423,114 @@
     setText('regCreateEscBtn', 'btnCreateEsc');
   }
 
+  const SCREEN_TITLES = {
+    overview: 'Overview',
+    profile: 'Business Profile',
+    intake: 'Voice & Text Intake',
+    facts: 'Fact Confirmation',
+    assessment: 'Regulatory Assessment',
+    documents: 'Documents & Checklist',
+    evidence: 'Evidence & Sources',
+    escalations: 'Escalations',
+  };
+
+  function setScreen(screenId) {
+    const target = SCREEN_TITLES[screenId] ? screenId : 'overview';
+    document.querySelectorAll('[data-reg-pane]').forEach((pane) => {
+      pane.style.display = pane.getAttribute('data-reg-pane') === target ? 'block' : 'none';
+    });
+    document.querySelectorAll('[data-reg-screen]').forEach((tab) => {
+      tab.classList.toggle('is-active', tab.getAttribute('data-reg-screen') === target);
+    });
+    const bc = document.getElementById('regBreadcrumbScreen');
+    if (bc) bc.textContent = SCREEN_TITLES[target];
+    if (global.history && global.history.replaceState) {
+      const url = new URL(global.location.href);
+      url.hash = target;
+      global.history.replaceState(null, '', url.toString());
+    }
+    if (target === 'evidence') loadEvidenceCorpus();
+  }
+
+  async function loadEvidenceCorpus() {
+    const box = document.getElementById('regSourcesBox');
+    if (!box) return;
+    box.innerHTML = '<div class="reg-empty-state">Loading authoritative FSSAI regulatory sources and rules...</div>';
+    try {
+      const [sourcesRes, rulesRes] = await Promise.all([
+        API.listSources(),
+        API.listRules(),
+      ]);
+      const sources = (sourcesRes && (sourcesRes.sources || sourcesRes)) || [];
+      const rules = (rulesRes && (rulesRes.rules || rulesRes)) || [];
+      const sHtml = Array.isArray(sources) && sources.length
+        ? sources.map((s) => (
+            `<div class="reg-fact-row"><div><strong>${esc(s.source_id || s.id || 'SRC')}</strong> — ${esc(s.title || s.name || '')}<br/>` +
+            `<span class="reg-tab-num">${esc(s.authority || 'FSSAI')} • Effective: ${esc(s.effective_date || 'N/A')} • Status: ${esc(s.status || 'ACTIVE')}</span></div>` +
+            `<span class="reg-pill is-ok">VERIFIED</span></div>`
+          )).join('')
+        : '<div class="reg-empty-state">No sources returned by /api/v1/sources.</div>';
+      const rHtml = Array.isArray(rules) && rules.length
+        ? rules.slice(0, 12).map((r) => (
+            `<div class="reg-fact-row"><div><strong>${esc(r.rule_id || r.id || 'RULE')}</strong> (${esc(r.precedence || r.tier || '')})<br/>` +
+            `<span>${esc(r.description || r.summary || r.pathway || '')}</span></div>` +
+            `<span class="reg-pill is-blue">${esc(r.version || r.rule_version || 'ACTIVE')}</span></div>`
+          )).join('')
+        : '';
+      box.innerHTML = `<div><h3 class="reg-panel-title" style="margin-bottom:0.75rem;">Authoritative Sources (${Array.isArray(sources) ? sources.length : 0})</h3>${sHtml}</div>` +
+        (rHtml ? `<div style="margin-top:1.5rem;"><h3 class="reg-panel-title" style="margin-bottom:0.75rem;">Deterministic Rules (${Array.isArray(rules) ? rules.length : 0})</h3>${rHtml}</div>` : '');
+    } catch (err) {
+      box.innerHTML = `<div class="reg-error-banner">Unable to load regulatory corpus from API: ${esc(err && err.message ? err.message : String(err))}</div>`;
+    }
+  }
+
   function renderBusinessStatus() {
-    const el = document.getElementById('regBusinessSummary');
-    if (!el) return;
+    const ctxEl = document.getElementById('regActiveContext');
+    const profEl = document.getElementById('regProfileSummary');
+    const ovSess = document.getElementById('regOvSession');
+    const ovFacts = document.getElementById('regOvFacts');
+    const ovPath = document.getElementById('regOvPathway');
+    const ovNext = document.getElementById('regOvNextAction');
+
     if (!state.businessId || !state.profile) {
-      el.innerHTML = `<span class="reg-pill">${esc(t('noSession'))}</span>`;
+      if (ctxEl) ctxEl.textContent = t('noSession');
+      if (profEl) profEl.innerHTML = `<div class="reg-empty-state">${esc(t('noSession'))}</div>`;
+      if (ovSess) ovSess.textContent = 'No Active Business';
+      if (ovFacts) ovFacts.textContent = `${state.confirmedFacts.length} Confirmed / ${state.unconfirmedFacts.length} Pending`;
+      if (ovPath) ovPath.textContent = 'Not Evaluated';
       return;
     }
-    el.innerHTML = `
-      <div class="reg-actions">
-        <span class="reg-pill is-blue">${esc(state.profile.business_name)}</span>
-        <span class="reg-pill">ID: ${esc(state.businessId.slice(0, 8))}...</span>
-        <span class="reg-pill">States: ${esc((state.profile.operating_states || []).join(', '))}</span>
-        <span class="reg-pill">Lang: ${esc(state.preferredLang.toUpperCase())}</span>
-        ${state.profile.entity_type ? `<span class="reg-pill">${esc(state.profile.entity_type)}</span>` : ''}
-      </div>
-    `;
+
+    const p = state.profile;
+    const statesStr = Array.isArray(p.operating_states) ? p.operating_states.join(', ') : '';
+    if (ctxEl) {
+      ctxEl.className = 'reg-pill is-blue';
+      ctxEl.textContent = `${p.business_name} • ${statesStr} • ${String(state.preferredLang).toUpperCase()}`;
+    }
+    if (profEl) {
+      profEl.innerHTML = `
+        <div class="reg-fact-row">
+          <div>
+            <strong>${esc(p.business_name)}</strong> (${esc(p.entity_type || 'Entity Unspecified')})<br/>
+            <span class="reg-tab-num">ID: ${esc(p.business_id)} • States: ${esc(statesStr)} • Activity: ${esc(p.primary_activity || 'packaged_snacks_manufacturing')}</span>
+          </div>
+          <span class="reg-pill is-ok">ACTIVE SESSION</span>
+        </div>`;
+    }
+    if (ovSess) ovSess.textContent = p.business_name;
+    if (ovFacts) ovFacts.textContent = `${state.confirmedFacts.length} Confirmed / ${state.unconfirmedFacts.length} Pending`;
+    if (ovPath) ovPath.textContent = state.evaluation ? `${state.evaluation.pathway} (${state.evaluation.status})` : 'Pending Evaluation';
+    if (ovNext) {
+      ovNext.textContent = state.evaluation
+        ? `Evaluation ${state.evaluation.evaluation_id} complete (${state.evaluation.pathway} — ${state.evaluation.status}). Review Documents & Checklist or Escalations next.`
+        : state.unconfirmedFacts.length
+          ? `You have ${state.unconfirmedFacts.length} unconfirmed fact(s). Open Fact Confirmation to confirm values before running evaluation.`
+          : 'Add and confirm business facts in Fact Confirmation, then run Deterministic Evaluation.';
+    }
+    const summaryEl = document.getElementById('regBusinessSummary');
+    if (summaryEl) {
+      summaryEl.innerHTML = `<span class="reg-pill is-blue">${esc(p.business_name)}</span>`;
+    }
   }
 
   function renderHistory() {
@@ -638,6 +733,31 @@
     const root = document.getElementById('regulensNavigator');
     if (!root) return;
 
+    document.querySelectorAll('[data-reg-screen]').forEach((tab) => {
+      tab.addEventListener('click', () => setScreen(tab.getAttribute('data-reg-screen')));
+    });
+    document.querySelectorAll('[data-reg-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => setScreen(btn.getAttribute('data-reg-goto')));
+    });
+    const refreshSourcesBtn = document.getElementById('regRefreshSourcesBtn');
+    if (refreshSourcesBtn) refreshSourcesBtn.addEventListener('click', loadEvidenceCorpus);
+
+    const apiPill = document.getElementById('regApiStatusPill');
+    if (apiPill) {
+      API.checkHealthReady()
+        .then(() => {
+          apiPill.textContent = 'API CONNECTED • FASTAPI READY';
+          apiPill.className = 'reg-pill is-ok';
+        })
+        .catch(() => {
+          apiPill.textContent = 'API OFFLINE • UNREACHABLE';
+          apiPill.className = 'reg-pill is-warn';
+        });
+    }
+
+    const initialHash = String(global.location.hash || '').replace(/^#/, '');
+    setScreen(SCREEN_TITLES[initialHash] ? initialHash : 'overview');
+
     renderAll();
 
     if (state.businessId) {
@@ -735,25 +855,28 @@
       });
     }
 
-    const evalBtn = document.getElementById('regRunEvalBtn');
-    if (evalBtn) {
-      evalBtn.addEventListener('click', async () => {
-        if (!state.businessId) return setError({ message: t('errNeedBiz') });
-        setError(null);
-        try {
-          state.evaluation = await API.runEvaluation(state.businessId);
-          if (state.evaluation.escalation && state.evaluation.escalation.escalation_id) {
-            state.escalation = await API.getEscalation(state.evaluation.escalation.escalation_id);
-          } else {
-            state.escalation = null;
-          }
-          renderEvaluation();
-          await refreshChecklist();
-        } catch (err) {
-          setError(err);
+    const runEvalHandler = async () => {
+      if (!state.businessId) return setError({ message: t('errNeedBiz') });
+      setError(null);
+      try {
+        state.evaluation = await API.runEvaluation(state.businessId);
+        if (state.evaluation.escalation && state.evaluation.escalation.escalation_id) {
+          state.escalation = await API.getEscalation(state.evaluation.escalation.escalation_id);
+        } else {
+          state.escalation = null;
         }
-      });
-    }
+        renderBusinessStatus();
+        renderEvaluation();
+        await refreshChecklist();
+        setScreen('assessment');
+      } catch (err) {
+        setError(err);
+      }
+    };
+    const evalBtn = document.getElementById('regRunEvalBtn');
+    const evalBtn2 = document.getElementById('regRunEvalBtn2');
+    if (evalBtn) evalBtn.addEventListener('click', runEvalHandler);
+    if (evalBtn2) evalBtn2.addEventListener('click', runEvalHandler);
 
     const docUploadBtn = document.getElementById('regDocUploadBtn');
     if (docUploadBtn) {

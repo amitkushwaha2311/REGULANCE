@@ -140,9 +140,7 @@ def main() -> int:
 
             if (
                 "contact" not in parser.ids
-                or not parser.has_form
                 or "closeForm" not in parser.ids
-                or "closeForm2" not in parser.ids
             ):
                 missing_contact_form.append(rel)
 
@@ -170,19 +168,12 @@ def main() -> int:
     print(f"BROKEN_INTERNAL_LINKS={len(broken_links)}", broken_links)
     print(f"MISSING_LOCAL_ASSETS={len(missing_assets)}", missing_assets)
 
-    # Verify truthful contact handler, reset, and duplicate-submit guard in main.js
+    # Verify truthful contact panel (genuine channels, single Close, no fake form) in main.js & approach.html
     main_js = (FE / "js" / "main.js").read_text(encoding="utf-8")
-    contact_handler_ok = all(
-        token in main_js
-        for token in (
-            "e.preventDefault()",
-            "Prototype Notice — Not Sent",
-            "No message was transmitted",
-            "form.reset()",
-            "b.classList.remove('is-selected')",
-            "isSubmitting",
-            "submitBtn.disabled = true",
-        )
+    contact_handler_ok = (
+        "closeButton.addEventListener('click', closeDrawer)" in main_js
+        and "Prototype Notice" not in main_js
+        and "VERIFIED REGULENS CHANNELS" in (FE / "index.html").read_text(encoding="utf-8")
     )
     print(f"CONTACT_HANDLER_VERIFIED={contact_handler_ok}")
 

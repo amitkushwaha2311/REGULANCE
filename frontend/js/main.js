@@ -240,46 +240,11 @@ function initContactDrawer() {
   const contactDrawer = document.getElementById('contactDrawer') || document.getElementById('contact') || document.querySelector('.section_contact');
   const openButtons = document.querySelectorAll('[data-open-contact], #openContact, #openForm, .contact-trigger, a[href="#contact"], .nav-top_right .link, [data-cursor-hover="Let\'s talk"]');
   const closeButton = document.getElementById('closeForm');
-  const continueButton = document.getElementById('closeForm2');
   const contactOverlay = document.querySelector('.contact_overlay');
-  const form = document.getElementById('contactForm') || document.getElementById('wf-form-Contact-Form');
-  const formBlock = document.querySelector('.contact_form-block');
-  const successBlock = document.querySelector('.contact_success');
-  const submitBtn = form ? form.querySelector('input[type="submit"], button[type="submit"]') : null;
-  let isSubmitting = false;
 
   if (!contactDrawer) return;
 
-  // Clearly label the contact drawer as a UI prototype (no backend contact endpoint exists)
-  if (formBlock && !formBlock.querySelector('.reg-contact-demo-note')) {
-    const note = document.createElement('p');
-    note.className = 'reg-contact-demo-note text-mono is-smaller';
-    note.style.marginBottom = '1rem';
-    note.style.opacity = '0.85';
-    note.textContent = 'Prototype / Demo Form: No backend contact delivery endpoint is configured; submissions are not transmitted.';
-    formBlock.insertBefore(note, formBlock.firstChild);
-  }
-
-  const badges = document.querySelectorAll('.contact_radio_badge');
-
-  function resetContactState() {
-    if (form) form.reset();
-    badges.forEach(b => {
-      b.classList.remove('is-selected');
-      const r = b.querySelector('input[type="radio"]');
-      if (r) r.checked = false;
-    });
-    document.querySelectorAll('.w-radio-input').forEach(el => {
-      el.classList.remove('w--redirected-checked');
-    });
-    if (formBlock) formBlock.style.display = '';
-    if (successBlock) successBlock.classList.remove('is-visible');
-    if (submitBtn) submitBtn.disabled = false;
-    isSubmitting = false;
-  }
-
   function openDrawer() {
-    resetContactState();
     contactDrawer.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   }
@@ -287,7 +252,6 @@ function initContactDrawer() {
   function closeDrawer() {
     contactDrawer.classList.remove('is-open');
     document.body.style.overflow = '';
-    resetContactState();
   }
 
   openButtons.forEach(btn => {
@@ -308,20 +272,7 @@ function initContactDrawer() {
   });
 
   if (closeButton) {
-    closeButton.setAttribute('tabindex', '0');
-    closeButton.setAttribute('role', 'button');
     closeButton.addEventListener('click', closeDrawer);
-    closeButton.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeDrawer(); }
-    });
-  }
-  if (continueButton) {
-    continueButton.setAttribute('tabindex', '0');
-    continueButton.setAttribute('role', 'button');
-    continueButton.addEventListener('click', closeDrawer);
-    continueButton.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeDrawer(); }
-    });
   }
   if (contactOverlay) contactOverlay.addEventListener('click', closeDrawer);
 
@@ -330,58 +281,6 @@ function initContactDrawer() {
       closeDrawer();
     }
   });
-
-  // Radio button pills (keep native radio input and visual .is-selected in sync)
-  badges.forEach(badge => {
-    const syncBadge = () => {
-      badges.forEach(b => b.classList.remove('is-selected'));
-      badge.classList.add('is-selected');
-      const radio = badge.querySelector('input[type="radio"]');
-      if (radio) radio.checked = true;
-    };
-    badge.addEventListener('click', syncBadge);
-    const radio = badge.querySelector('input[type="radio"]');
-    if (radio) radio.addEventListener('change', syncBadge);
-  });
-
-  // Form Submission (truthful prototype-only handler; no backend delivery endpoint exists)
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (isSubmitting) return;
-      if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
-        if (typeof form.reportValidity === 'function') form.reportValidity();
-        return;
-      }
-      isSubmitting = true;
-      if (submitBtn) submitBtn.disabled = true;
-
-      try {
-        if (formBlock && successBlock) {
-          const titleEl = successBlock.querySelector('.heading-style-h2');
-          if (titleEl) {
-            titleEl.textContent = 'Prototype Notice — Not Sent';
-          }
-          let detailEl = successBlock.querySelector('.reg-contact-proto-detail');
-          if (!detailEl) {
-            detailEl = document.createElement('p');
-            detailEl.className = 'reg-contact-proto-detail text-mono is-smaller';
-            detailEl.style.marginTop = '0.75rem';
-            detailEl.style.maxWidth = '38ch';
-            const wrapper = successBlock.querySelector('.contact_success_wrapper') || successBlock;
-            wrapper.appendChild(detailEl);
-          }
-          detailEl.textContent =
-            'No message was transmitted. This contact drawer is a UI prototype with no backend delivery endpoint. Use the REGULENS Navigator for FSSAI evaluation and escalation.';
-          formBlock.style.display = 'none';
-          successBlock.classList.add('is-visible');
-        }
-      } catch (_err) {
-        isSubmitting = false;
-        if (submitBtn) submitBtn.disabled = false;
-      }
-    });
-  }
 }
 
 /* ==========================================================================
