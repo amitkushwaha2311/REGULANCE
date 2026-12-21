@@ -1,67 +1,312 @@
+/**
+ * REGULENS Homepage Experience:
+ * 1. Cinematic 4-Beat GSAP/ScrollTrigger Motion Sequence
+ * 2. Real Product Onboarding Flow connected to /api/v1/businesses & /facts
+ */
 (function (window, document) {
-  "use strict";
+  'use strict';
 
-  function initBusinessOnboarding() {
-    var form = document.getElementById("wf-form-Contact-Form");
-    if (!form || !window.RegulensAPI) return;
+  var ONBOARD_COPY = {
+    en: {
+      heading: 'Start Your FSSAI Assessment',
+      sub: 'Step 1 of 3 — Enter your packaged-snacks manufacturing profile. Your session connects directly to the deterministic REGULENS rule engine.',
+      lblName: 'Business Name',
+      lblState: 'Operating State(s) (2-letter code, e.g. MH or MH, GJ)',
+      lblEntity: 'Entity Type (Optional)',
+      lblTurnover: 'Annual Turnover in INR (Optional — unconfirmed until Step D)',
+      lblCapacity: 'Installed Daily Capacity in kg/day (Optional — unconfirmed until Step D)',
+      btnSubmit: 'Launch REGULENS Assessment',
+      btnDirect: 'Open Full Navigator Workspace',
+    },
+    hi: {
+      heading: 'अपना FSSAI मूल्यांकन शुरू करें',
+      sub: 'चरण 1 / 3 — अपने पैकेज्ड-स्नैक्स व्यवसाय का विवरण दर्ज करें। यह सत्र सीधे REGULENS नियम इंजन से जुड़ता है।',
+      lblName: 'व्यवसाय का नाम',
+      lblState: 'संचालन राज्य (2-अक्षर कोड, उदा. MH या MH, GJ)',
+      lblEntity: 'व्यवसाय प्रकार (वैकल्पिक)',
+      lblTurnover: 'वार्षिक टर्नओवर INR में (वैकल्पिक — चरण D में पुष्टि)',
+      lblCapacity: 'दैनिक क्षमता kg/day में (वैकल्पिक — चरण D में पुष्टि)',
+      btnSubmit: 'REGULENS मूल्यांकन शुरू करें',
+      btnDirect: 'पूरा नेविगेटर खोलें',
+    },
+    gu: {
+      heading: 'તમારું FSSAI મૂલ્યાંકન શરૂ કરો',
+      sub: 'પગલું 1 / 3 — તમારા પેકેજ્ડ-સ્નેક્સ વ્યવસાયની વિગતો દાખલ કરો.',
+      lblName: 'વ્યવસાયનું નામ',
+      lblState: 'રાજ્ય કોડ (દા.ત. GJ અથવા MH, GJ)',
+      lblEntity: 'વ્યવસાયનો પ્રકાર (વૈકલ્પિક)',
+      lblTurnover: 'વાર્ષિક ટર્નઓવર INR (વૈકલ્પિક)',
+      lblCapacity: 'દૈનિક ક્ષમતા kg/day (વૈકલ્પિક)',
+      btnSubmit: 'REGULENS મૂલ્યાંકન શરૂ કરો',
+      btnDirect: 'સંપૂર્ણ નેવિગેટર ખોલો',
+    },
+    mr: {
+      heading: 'तुमचे FSSAI मूल्यांकन सुरू करा',
+      sub: 'पायरी 1 / 3 — तुमच्या पॅकेज्ड-स्नॅक्स व्यवसायाची माहिती भरा.',
+      lblName: 'व्यवसायाचे नाव',
+      lblState: 'राज्य कोड (उदा. MH किंवा MH, GJ)',
+      lblEntity: 'व्यवसाय प्रकार (ऐच्छिक)',
+      lblTurnover: 'वार्षिक उलाढाल INR (ऐच्छिक)',
+      lblCapacity: 'दैनिक क्षमता kg/day (ऐच्छिक)',
+      btnSubmit: 'REGULENS मूल्यांकन सुरू करा',
+      btnDirect: 'पूर्ण नेव्हिगेटर उघडा',
+    },
+    bn: {
+      heading: 'আপনার FSSAI মূল্যায়ন শুরু করুন',
+      sub: 'ধাপ ১ / ৩ — আপনার প্যাকেজড-স্ন্যাকস ব্যবসার তথ্য দিন।',
+      lblName: 'ব্যবসার নাম',
+      lblState: 'রাজ্য কোড (যেমন WB বা MH, GJ)',
+      lblEntity: 'ব্যবসার ধরন (ঐচ্ছিক)',
+      lblTurnover: 'বার্ষিক টার্নওভার INR (ঐচ্ছিক)',
+      lblCapacity: 'দৈনিক ক্ষমতা kg/day (ঐচ্ছিক)',
+      btnSubmit: 'REGULENS মূল্যায়ন শুরু করুন',
+      btnDirect: 'সম্পূর্ণ নেভিগেটর খুলুন',
+    },
+    ta: {
+      heading: 'உங்கள் FSSAI மதிப்பீட்டைத் தொடங்குங்கள்',
+      sub: 'படி 1 / 3 — உங்கள் பேக்கேஜ் செய்யப்பட்ட சிற்றுண்டி வணிக விவரங்களை உள்ளிடவும்.',
+      lblName: 'வணிகத்தின் பெயர்',
+      lblState: 'மாநிலக் குறியீடு (எ.கா. TN அல்லது MH, GJ)',
+      lblEntity: 'வணிக வகை (விருப்பம்)',
+      lblTurnover: 'ஆண்டு வருமானம் INR (விருப்பம்)',
+      lblCapacity: 'தினசரி திறன் kg/day (விருப்பம்)',
+      btnSubmit: 'REGULENS மதிப்பீட்டைத் தொடங்கு',
+      btnDirect: 'முழு நேவிகேட்டரைத் திற',
+    },
+  };
 
-    var status = form.querySelector("[data-regulens-status]");
-    var done = form.parentElement && form.parentElement.querySelector(".w-form-done");
-    var fail = form.parentElement && form.parentElement.querySelector(".w-form-fail");
-    var submit = form.querySelector('[type="submit"]');
+  function initCinematicIntro() {
+    var stage = document.getElementById('regCinemaStage');
+    if (!stage) return;
 
-    form.addEventListener("submit", async function (event) {
+    var beats = Array.prototype.slice.call(stage.querySelectorAll('.reg-cinema-beat'));
+    var navBtns = Array.prototype.slice.call(stage.querySelectorAll('[data-cinema-beat]'));
+    var replayBtn = document.getElementById('regCinemaReplay');
+    var waveBars = Array.prototype.slice.call(stage.querySelectorAll('.reg-wave-bar'));
+    var activeIndex = 0;
+
+    function setActiveBeat(idx) {
+      activeIndex = idx % beats.length;
+      beats.forEach(function (b, i) {
+        b.classList.toggle('is-active', i === activeIndex);
+      });
+      navBtns.forEach(function (btn, i) {
+        btn.classList.toggle('is-active', i === activeIndex);
+      });
+    }
+
+    navBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = Number(btn.getAttribute('data-cinema-beat') || '0');
+        setActiveBeat(idx);
+      });
+    });
+
+    function runSequence() {
+      setActiveBeat(0);
+      if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var tl = window.gsap.timeline();
+        tl.fromTo(
+          beats,
+          { y: 18, opacity: 0.75 },
+          { y: 0, opacity: 1, duration: 0.55, stagger: 0.14, ease: 'power2.out' }
+        );
+        if (waveBars.length) {
+          window.gsap.to(waveBars, {
+            height: function (i) { return (10 + ((i * 7) % 18)) + 'px'; },
+            duration: 0.45,
+            repeat: -1,
+            yoyo: true,
+            stagger: 0.08,
+            ease: 'sine.inOut',
+          });
+        }
+      }
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', runSequence);
+    }
+
+    if (window.gsap && window.ScrollTrigger) {
+      window.ScrollTrigger.create({
+        trigger: stage,
+        start: 'top 80%',
+        once: true,
+        onEnter: runSequence,
+      });
+    } else {
+      runSequence();
+    }
+
+    window.setInterval(function () {
+      setActiveBeat(activeIndex + 1);
+    }, 3200);
+  }
+
+  function initHomeOnboarding() {
+    var form = document.getElementById('regulensOnboardingForm');
+    if (!form) return;
+
+    var api = window.RegulensAPI;
+    var statusEl = document.getElementById('regOnboardStatus');
+    var backendBadge = document.getElementById('regBackendBadge');
+    var langSelect = document.getElementById('regOnboardLang');
+    var langPills = Array.prototype.slice.call(document.querySelectorAll('[data-onboard-lang]'));
+    var submitBtn = document.getElementById('regOnboardSubmit');
+
+    function applyCopy(lang) {
+      var c = ONBOARD_COPY[lang] || ONBOARD_COPY.en;
+      var map = {
+        regOnboardHeading: c.heading,
+        regOnboardSub: c.sub,
+        regOnboardLblName: c.lblName,
+        regOnboardLblState: c.lblState,
+        regOnboardLblEntity: c.lblEntity,
+        regOnboardLblTurnover: c.lblTurnover,
+        regOnboardLblCapacity: c.lblCapacity,
+        regOnboardSubmit: c.btnSubmit,
+        regOnboardDirect: c.btnDirect,
+      };
+      Object.keys(map).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = map[id];
+      });
+      langPills.forEach(function (p) {
+        p.classList.toggle('is-active', p.getAttribute('data-onboard-lang') === lang);
+      });
+      if (langSelect) langSelect.value = lang;
+    }
+
+    langPills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        applyCopy(pill.getAttribute('data-onboard-lang') || 'en');
+      });
+    });
+
+    if (langSelect) {
+      langSelect.addEventListener('change', function () {
+        applyCopy(langSelect.value || 'en');
+      });
+    }
+
+    applyCopy('en');
+
+    // Live backend readiness indicator
+    if (api && backendBadge) {
+      api.checkHealthReady()
+        .then(function () {
+          backendBadge.textContent = 'API CONNECTED • FASTAPI READY';
+          backendBadge.className = 'reg-pill is-ok';
+        })
+        .catch(function () {
+          backendBadge.textContent = 'API OFFLINE • START UVICORN ON :8000';
+          backendBadge.className = 'reg-pill is-warn';
+        });
+    }
+
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
-      event.stopImmediatePropagation();
-      // The backend requires at least one operating state. The form uses novalidate
-      // to preserve the custom drawer UI, so trigger native constraints explicitly.
       if (!form.reportValidity()) return;
-      if (status) status.textContent = "Creating your business profile…";
-      if (submit) { submit.disabled = true; submit.value = "Please wait…"; submit.textContent = "Please wait…"; }
+      if (!api) {
+        if (statusEl) statusEl.textContent = 'REGULENS API client failed to load.';
+        return;
+      }
+
+      var origText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Connecting to REGULENS API...';
+      }
+      if (statusEl) {
+        statusEl.className = 'reg-pill is-blue';
+        statusEl.textContent = 'Creating verified business profile...';
+      }
 
       try {
         var fd = new FormData(form);
-        var state = String(fd.get("operating_state") || "").trim();
+        var rawStates = String(fd.get('operating_state') || '').trim();
+        var states = rawStates
+          .split(',')
+          .map(function (s) { return s.trim().toUpperCase(); })
+          .filter(Boolean);
+
+        var lang = String(fd.get('preferred_lang') || 'en');
         var payload = {
-          business_name: String(fd.get("business_name") || "").trim(),
-          primary_activity: "packaged_snacks_manufacturing",
-          operating_states: state ? [state] : [],
-          preferred_lang: String(fd.get("preferred_lang") || "en")
+          business_name: String(fd.get('business_name') || '').trim(),
+          primary_activity: 'packaged_snacks_manufacturing',
+          operating_states: states,
+          preferred_lang: lang,
         };
-        var entity = fd.get("entity_type");
-        if (entity) payload.entity_type = String(entity);
+        var entity = String(fd.get('entity_type') || '').trim();
+        if (entity) payload.entity_type = entity;
 
-        var result = await window.RegulensAPI.createBusiness(payload);
-        if (!result || !result.business_id) throw new Error("The API response did not include a business profile ID.");
-
-        try { sessionStorage.setItem("regulens.businessId", result.business_id); } catch (_) {}
-        try { sessionStorage.setItem("regulens.preferredLanguage", payload.preferred_lang); } catch (_) {}
-
-        form.style.display = "none";
-        if (fail) fail.style.display = "none";
-        if (done) {
-          done.style.display = "block";
-          var message = done.querySelector("div") || done;
-          message.textContent = "Business profile created. ";
-          var link = document.createElement("a");
-          link.href = "approach.html?business_id=" + encodeURIComponent(result.business_id);
-          link.textContent = "Continue to the REGULENS Navigator";
-          link.className = "link-underline";
-          message.appendChild(link);
+        var biz = await api.createBusiness(payload);
+        if (!biz || !biz.business_id) {
+          throw new Error('Backend did not return a valid business_id.');
         }
-      } catch (error) {
-        if (status) status.textContent = error && error.message ? error.message : "Unable to create the business profile.";
-        if (fail) {
-          fail.style.display = "block";
-          var failMessage = fail.querySelector("div") || fail;
-          failMessage.textContent = error && error.message ? error.message : "Unable to create the business profile.";
+
+        // Optional initial unconfirmed facts (user will confirm in Navigator Step D)
+        var initialFacts = [];
+        var turnoverVal = String(fd.get('annual_turnover_inr') || '').trim();
+        var capVal = String(fd.get('daily_capacity_kg') || '').trim();
+        if (turnoverVal !== '' && !isNaN(Number(turnoverVal))) {
+          initialFacts.push({
+            fact_key: 'annual_turnover_inr',
+            value: Number(turnoverVal),
+            unit: 'INR',
+            confidence: 1.0,
+          });
+        }
+        if (capVal !== '' && !isNaN(Number(capVal))) {
+          initialFacts.push({
+            fact_key: 'daily_capacity_kg',
+            value: Number(capVal),
+            unit: 'kg/day',
+            confidence: 1.0,
+          });
+        }
+        if (initialFacts.length) {
+          await api.createFacts(biz.business_id, initialFacts);
+        }
+
+        try {
+          window.sessionStorage.setItem('regulens_business_id', biz.business_id);
+          window.sessionStorage.setItem('regulens.businessId', biz.business_id);
+          window.localStorage.setItem('regulens_lang', lang);
+          window.sessionStorage.setItem('regulens.preferredLanguage', lang);
+        } catch (_) {}
+
+        window.location.href =
+          'approach.html?business_id=' +
+          encodeURIComponent(biz.business_id) +
+          '&lang=' +
+          encodeURIComponent(lang) +
+          '#regulensNavigator';
+      } catch (err) {
+        if (statusEl) {
+          statusEl.className = 'reg-pill is-warn';
+          statusEl.textContent =
+            (err && err.message ? err.message : 'Unable to reach REGULENS backend API.') +
+            ' (No fake session created.)';
         }
       } finally {
-        if (submit) { submit.disabled = false; submit.value = "Create business profile"; submit.textContent = "Create business profile"; }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origText;
+        }
       }
-    }, true);
+    });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initBusinessOnboarding);
-  else initBusinessOnboarding();
+  function boot() {
+    initCinematicIntro();
+    initHomeOnboarding();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
 })(window, document);

@@ -309,9 +309,19 @@
     },
   };
 
+  const urlParams = new URLSearchParams(global.location ? global.location.search : '');
+  const queryBizId = urlParams.get('business_id') || '';
+  const queryLang = urlParams.get('lang') || '';
+  if (queryBizId) {
+    try { global.sessionStorage.setItem('regulens_business_id', queryBizId); } catch (_) {}
+  }
+  if (queryLang && UI_COPY[queryLang]) {
+    try { global.localStorage.setItem('regulens_lang', queryLang); } catch (_) {}
+  }
+
   const state = {
-    businessId: global.sessionStorage.getItem('regulens_business_id') || '',
-    preferredLang: global.localStorage.getItem('regulens_lang') || 'en',
+    businessId: queryBizId || global.sessionStorage.getItem('regulens_business_id') || '',
+    preferredLang: (queryLang && UI_COPY[queryLang]) ? queryLang : (global.localStorage.getItem('regulens_lang') || 'en'),
     profile: null,
     confirmedFacts: [],
     unconfirmedFacts: [],
