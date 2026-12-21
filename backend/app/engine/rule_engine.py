@@ -158,10 +158,10 @@ def evaluate_rules(
             superseded_notes=superseded_notes,
         )
 
-    # P2: Source integrity & staleness check (verify SHA-256 & verification_status on active sources)
-    for sid in ("SRC-01", "SRC-02", "SRC-03", "SRC-07", "SRC-08"):
+    # P2: Source integrity & staleness check (verify SHA-256, verification_status, & effective dates on active sources)
+    for sid in ("SRC-01", "SRC-02", "SRC-03", "SRC-07", "SRC-08", "SRC-09"):
         src = sources_by_id.get(sid)
-        if not src or src["verification_status"] == "UNRESOLVED":
+        if not src or src.get("verification_status") != "VERIFIED":
             return EngineResult(
                 pathway_tier="ESCALATE",
                 status="UNRESOLVED",
@@ -191,25 +191,58 @@ def evaluate_rules(
                 future_advisories=future_advisories,
                 superseded_notes=superseded_notes,
             )
+        eff_date_str = src.get("effective_date")
+        is_future_or_superseded = src.get("superseded_status") in {"FUTURE", "SUPERSEDED"} or (
+            isinstance(eff_date_str, str) and date.fromisoformat(eff_date_str) > eval_date
+        )
+        if is_future_or_superseded:
+            return EngineResult(
+                pathway_tier="ESCALATE",
+                status="UNRESOLVED",
+                normalized_facts=confirmed_facts,
+                normalized_facts_hash=facts_hash,
+                escalation={
+                    "trigger_type": "CONFLICT",
+                    "summary": (
+                        f"Required regulatory source {sid} is not active as of {eval_date.isoformat()} "
+                        f"(effective_date={eff_date_str}, status={src.get('superseded_status')}). Failing closed."
+                    ),
+                    "conflicting_source_ids": [sid],
+                    "recommended_authority": "FSSAI Helpdesk / Regulatory Verification Lead",
+                },
+                future_advisories=future_advisories,
+                superseded_notes=superseded_notes,
+            )
 
     # P3: Out-of-scope / Specialized Category Gate (Nutraceuticals / NSF / Therapeutic claims)
-    if (
-        confirmed_facts.get("has_nutraceutical_or_therapeutic_claim") is True
-        or confirmed_facts.get("uses_non_specified_ingredient") is True
-    ):
-        return EngineResult(
-            pathway_tier="ESCALATE",
-            status="UNRESOLVED",
-            normalized_facts=confirmed_facts,
-            normalized_facts_hash=facts_hash,
-            evidence_specs=[
+    has_nutra = confirmed_facts.get("has_nutraceutical_or_therapeutic_claim") is True
+    uses_nsf = confirmed_facts.get("uses_non_specified_ingredient") is True
+    if has_nutra or uses_nsf:
+        p3_evidence: list[EvidenceSpec] = []
+        if has_nutra:
+            p3_evidence.append(
                 EvidenceSpec(
                     rule_id="ELIG-07",
                     source_id="SRC-08",
                     provision_id="SRC-08:NUTRA",
                     supporting_fact_keys=("has_nutraceutical_or_therapeutic_claim",),
                 )
-            ],
+            )
+        if uses_nsf:
+            p3_evidence.append(
+                EvidenceSpec(
+                    rule_id="ELIG-07",
+                    source_id="SRC-09",
+                    provision_id="SRC-09:NSF",
+                    supporting_fact_keys=("uses_non_specified_ingredient",),
+                )
+            )
+        return EngineResult(
+            pathway_tier="ESCALATE",
+            status="UNRESOLVED",
+            normalized_facts=confirmed_facts,
+            normalized_facts_hash=facts_hash,
+            evidence_specs=p3_evidence,
             escalation={
                 "trigger_type": "OUT_OF_SCOPE",
                 "summary": "Product involves nutraceutical/botanical extracts, non-specified ingredients, or therapeutic health claims outside standard packaged-snacks MVP.",

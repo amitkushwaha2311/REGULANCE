@@ -268,11 +268,26 @@ def get_evaluation(evaluation_id: str, db: Session = Depends(get_db)) -> dict[st
 @router.get("/rules")
 def list_rules(as_of_date: date | None = None, db: Session = Depends(get_db)) -> dict[str, Any]:
     rv = db.scalar(select(RuleVersion).limit(1))
-    rules = db.scalars(select(Rule).order_by(Rule.priority)).all()
+    stmt = select(Rule)
+    if as_of_date is not None:
+        stmt = stmt.where(
+            Rule.effective_from <= as_of_date,
+            (Rule.effective_to.is_(None)) | (Rule.effective_to >= as_of_date),
+        )
+    rules = db.scalars(stmt.order_by(Rule.priority)).all()
     return {
         "rule_version_id": rv.rule_version_id if rv else None,
         "as_of_date": as_of_date.isoformat() if as_of_date else None,
-        "rules": [{"rule_id": r.rule_id, "name": r.name, "priority": r.priority, "effective_from": r.effective_from.isoformat()} for r in rules],
+        "rules": [
+            {
+                "rule_id": r.rule_id,
+                "name": r.name,
+                "priority": r.priority,
+                "effective_from": r.effective_from.isoformat(),
+                "effective_to": r.effective_to.isoformat() if r.effective_to else None,
+            }
+            for r in rules
+        ],
     }
 
 
