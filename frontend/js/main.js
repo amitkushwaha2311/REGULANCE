@@ -384,8 +384,8 @@ function initIntroHoverMedia() {
   if (!popup || !popupImg || !triggers.length) return;
 
   const images = {
-    detail: ['assets/visuals/evidence-verification.svg'],
-    playground: ['assets/visuals/regulatory-compliance.svg']
+    detail: ['assets/editorial/regulatory-documents.jpg', 'assets/editorial/snacks-manufacturing.jpg'],
+    playground: ['assets/editorial/namkeen-packaging.jpg', 'assets/editorial/msme-workflow.jpg']
   };
 
   let cycleInterval;

@@ -75,6 +75,38 @@
     },
   };
 
+  function initRegulensLogoPreloader() {
+    var preloader = document.querySelector('.preloader');
+    var wordmark = document.getElementById('regPreloaderWordmark');
+    if (!preloader || !wordmark) return;
+
+    var alreadyPlayed = false;
+    try { alreadyPlayed = window.sessionStorage.getItem('loaderHasBeenDisplayed') === 'true'; } catch (_) {}
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function finishPreloader() {
+      preloader.style.display = 'none';
+      document.documentElement.classList.remove('show-preloader');
+      try { window.sessionStorage.setItem('loaderHasBeenDisplayed', 'true'); } catch (_) {}
+    }
+
+    if (alreadyPlayed || reduced) {
+      finishPreloader();
+      return;
+    }
+
+    if (window.gsap) {
+      var tl = window.gsap.timeline({ onComplete: finishPreloader });
+      tl.fromTo(wordmark, { scale: 0.72, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.45, ease: 'power3.out' })
+        .to(wordmark, { scale: 1.36, duration: 0.35, ease: 'power2.inOut' })
+        .to(wordmark, { scale: 0.96, duration: 0.25, ease: 'power2.out' })
+        .to(wordmark, { scale: 1.85, opacity: 0, duration: 0.45, ease: 'power3.in' })
+        .to(preloader, { opacity: 0, duration: 0.3, ease: 'power1.out' }, '-=0.15');
+    } else {
+      window.setTimeout(finishPreloader, 750);
+    }
+  }
+
   function initCinematicIntro() {
     var stage = document.getElementById('regCinemaStage');
     if (!stage) return;
@@ -302,6 +334,7 @@
   }
 
   function boot() {
+    initRegulensLogoPreloader();
     initCinematicIntro();
     initHomeOnboarding();
   }
