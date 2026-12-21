@@ -6,11 +6,30 @@
 (function (global) {
   'use strict';
 
-  const DEFAULT_API_BASE = 'http://127.0.0.1:8000/api/v1';
+  const LOCAL_FALLBACK_API_BASE = 'http://127.0.0.1:8000/api/v1';
+  const SAME_ORIGIN_API_BASE = '/api/v1';
   const DEFAULT_TIMEOUT_MS = 15000;
 
+  function isLocalHost() {
+    if (!global.location) return true;
+    const host = String(global.location.hostname || '').toLowerCase();
+    const proto = String(global.location.protocol || '').toLowerCase();
+    return proto === 'file:' || host === '' || host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  }
+
+  function getConfiguredMetaBase() {
+    if (!global.document) return '';
+    const meta = global.document.querySelector('meta[name="regulens-api-base"]');
+    return meta ? String(meta.getAttribute('content') || '').trim() : '';
+  }
+
   function getApiBase() {
-    const raw = global.REGULENS_API_BASE || global.localStorage.getItem('regulens_api_base') || DEFAULT_API_BASE;
+    const stored = global.localStorage ? global.localStorage.getItem('regulens_api_base') : '';
+    const raw =
+      global.REGULENS_API_BASE ||
+      getConfiguredMetaBase() ||
+      stored ||
+      (isLocalHost() ? LOCAL_FALLBACK_API_BASE : SAME_ORIGIN_API_BASE);
     return String(raw).replace(/\/+$/, '');
   }
 

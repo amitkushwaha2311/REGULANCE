@@ -80,52 +80,52 @@
     if (!stage) return;
 
     var beats = Array.prototype.slice.call(stage.querySelectorAll('.reg-cinema-beat'));
-    var navBtns = Array.prototype.slice.call(stage.querySelectorAll('[data-cinema-beat]'));
     var replayBtn = document.getElementById('regCinemaReplay');
-    var waveBars = Array.prototype.slice.call(stage.querySelectorAll('.reg-wave-bar'));
-    var activeIndex = 0;
+    var toggleBtn = document.getElementById('regVideoToggleBtn');
+    var video = document.getElementById('regIntroVideo');
 
     function setActiveBeat(idx) {
-      activeIndex = idx % beats.length;
+      var target = idx % beats.length;
       beats.forEach(function (b, i) {
-        b.classList.toggle('is-active', i === activeIndex);
-      });
-      navBtns.forEach(function (btn, i) {
-        btn.classList.toggle('is-active', i === activeIndex);
+        b.classList.toggle('is-active', i === target);
       });
     }
 
-    navBtns.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var idx = Number(btn.getAttribute('data-cinema-beat') || '0');
+    if (video) {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.pause();
+        video.removeAttribute('autoplay');
+        if (toggleBtn) toggleBtn.textContent = 'Play Video';
+      }
+
+      video.addEventListener('timeupdate', function () {
+        if (!video.duration || !beats.length) return;
+        var idx = Math.min(
+          Math.floor((video.currentTime / video.duration) * beats.length),
+          beats.length - 1
+        );
         setActiveBeat(idx);
       });
-    });
 
-    function runSequence() {
-      setActiveBeat(0);
-      if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var tl = window.gsap.timeline();
-        tl.fromTo(
-          beats,
-          { y: 18, opacity: 0.75 },
-          { y: 0, opacity: 1, duration: 0.55, stagger: 0.14, ease: 'power2.out' }
-        );
-        if (waveBars.length) {
-          window.gsap.to(waveBars, {
-            height: function (i) { return (10 + ((i * 7) % 18)) + 'px'; },
-            duration: 0.45,
-            repeat: -1,
-            yoyo: true,
-            stagger: 0.08,
-            ease: 'sine.inOut',
-          });
-        }
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          if (video.paused) {
+            video.play().catch(function () {});
+            toggleBtn.textContent = 'Pause Video';
+          } else {
+            video.pause();
+            toggleBtn.textContent = 'Play Video';
+          }
+        });
       }
-    }
 
-    if (replayBtn) {
-      replayBtn.addEventListener('click', runSequence);
+      if (replayBtn) {
+        replayBtn.addEventListener('click', function () {
+          video.currentTime = 0;
+          video.play().catch(function () {});
+          if (toggleBtn) toggleBtn.textContent = 'Pause Video';
+        });
+      }
     }
 
     if (window.gsap && window.ScrollTrigger) {
@@ -133,15 +133,17 @@
         trigger: stage,
         start: 'top 80%',
         once: true,
-        onEnter: runSequence,
+        onEnter: function () {
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            window.gsap.fromTo(
+              beats,
+              { y: 16, opacity: 0.75 },
+              { y: 0, opacity: 1, duration: 0.55, stagger: 0.12, ease: 'power2.out' }
+            );
+          }
+        },
       });
-    } else {
-      runSequence();
     }
-
-    window.setInterval(function () {
-      setActiveBeat(activeIndex + 1);
-    }, 3200);
   }
 
   function initHomeOnboarding() {

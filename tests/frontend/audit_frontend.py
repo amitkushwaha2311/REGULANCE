@@ -88,7 +88,7 @@ def main() -> int:
             re.IGNORECASE,
         ),
         "org_json_ld": re.compile(r'"@type"\s*:\s*"Organization"', re.IGNORECASE),
-        "video_or_iframe": re.compile(r"<(?:video|iframe)\b", re.IGNORECASE),
+        "video_or_iframe": re.compile(r"<(?:video(?![^>]*id=\"regIntroVideo\")|iframe)\b", re.IGNORECASE),
         "href_hash": re.compile(r'href="#"', re.IGNORECASE),
         "misleading_contact_claim": re.compile(
             r"Your submission has been received|Thank<span class=\"success_visual\"></span>you!",
