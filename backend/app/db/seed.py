@@ -2,6 +2,7 @@
 
 from datetime import date, datetime
 
+from sqlalchemy import inspect, text
 from sqlalchemy.orm import Session
 
 from backend.app.corpus.loader import load_corpus
@@ -26,9 +27,40 @@ CORE_RULES = [
 ]
 
 
+def migrate_sqlite_schema(engine) -> None:
+    """Non-destructively migrate older SQLite schemas (e.g., Phase 4-11 DBs) without losing data."""
+    if engine.dialect.name != "sqlite":
+        return
+    insp = inspect(engine)
+    if "escalations" not in insp.get_table_names():
+        return
+    existing_cols = {col["name"] for col in insp.get_columns("escalations")}
+    alter_statements: list[str] = []
+    if "status" not in existing_cols:
+        alter_statements.append("ALTER TABLE escalations ADD COLUMN status VARCHAR(20) NOT NULL DEFAULT 'OPEN'")
+    if "assigned_reviewer" not in existing_cols:
+        alter_statements.append("ALTER TABLE escalations ADD COLUMN assigned_reviewer VARCHAR(128)")
+    if "resolution_notes" not in existing_cols:
+        alter_statements.append("ALTER TABLE escalations ADD COLUMN resolution_notes TEXT")
+    if "resolution_evidence" not in existing_cols:
+        alter_statements.append("ALTER TABLE escalations ADD COLUMN resolution_evidence JSON")
+    if "updated_at" not in existing_cols:
+        alter_statements.append("ALTER TABLE escalations ADD COLUMN updated_at DATETIME")
+    if "resolved_at" not in existing_cols:
+        alter_statements.append("ALTER TABLE escalations ADD COLUMN resolved_at DATETIME")
+
+    if alter_statements:
+        with engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+            if "updated_at" not in existing_cols:
+                conn.execute(text("UPDATE escalations SET updated_at = created_at WHERE updated_at IS NULL"))
+
+
 def init_db_and_seed(engine, db: Session) -> None:
-    """Create all 18 tables and seed authoritative regulatory corpus idempotently."""
+    """Create all tables, run non-destructive migrations, and seed regulatory corpus idempotently."""
     Base.metadata.create_all(bind=engine)
+    migrate_sqlite_schema(engine)
     corpus = load_corpus()
     rv_data = corpus["rule_version"]
 

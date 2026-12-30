@@ -15,8 +15,9 @@ def test_18_tables_created_and_seeded(tmp_path) -> None:
     with Session() as db:
         init_db_and_seed(eng, db)
         tables = inspect(eng).get_table_names()
-        assert len(tables) == 18
-        assert len(Base.metadata.tables) == 18
+        assert len(tables) == 19
+        assert len(Base.metadata.tables) == 19
+        assert "decision_packs" in tables
     eng.dispose()
 
 

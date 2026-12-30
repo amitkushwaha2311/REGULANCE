@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Human and Authority Escalation Visual">
+  <title>Human and Authority Escalation Visual</title>
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#111111" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="500" fill="#ECECEC"/>
+  <rect width="800" height="500" fill="url(#grid)"/>
+
+
+  <rect x="95" y="60" width="610" height="380" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+  <rect x="130" y="96" width="540" height="72" fill="#2563EB"/>
+  <text x="156" y="140" fill="#FFFFFF" font-family="sans-serif" font-size="22" font-weight="800">FAIL-CLOSED // HUMAN ESCALATION</text>
+  <rect x="130" y="194" width="256" height="206" fill="#ECECEC" stroke="#111111" stroke-width="1.5"/>
+  <text x="150" y="228" fill="#111111" font-family="monospace" font-size="12" font-weight="700">TRIGGER: UQ-01</text>
+  <text x="150" y="260" fill="#111111" font-family="monospace" font-size="11">SCHEDULE 1 vs TURNOVER</text>
+  <text x="150" y="286" fill="#111111" font-family="monospace" font-size="11">STATUS: UNRESOLVED</text>
+  <text x="150" y="312" fill="#2563EB" font-family="monospace" font-size="11" font-weight="700">NO SILENT OVERRIDE</text>
+  <rect x="414" y="194" width="256" height="206" fill="#111111"/>
+  <text x="434" y="228" fill="#FFFFFF" font-family="monospace" font-size="12" font-weight="700">ESCALATION PACK</text>
+  <text x="434" y="260" fill="#FFFFFF" font-family="monospace" font-size="11">• CONFIRMED FACTS</text>
+  <text x="434" y="286" fill="#FFFFFF" font-family="monospace" font-size="11">• CONFLICTING CITATIONS</text>
+  <text x="434" y="312" fill="#FFFFFF" font-family="monospace" font-size="11">• AUTHORITY REFERRAL</text>
+        
+</svg>

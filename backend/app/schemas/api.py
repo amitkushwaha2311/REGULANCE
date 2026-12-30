@@ -62,6 +62,14 @@ class SynthesizeRequest(BaseModel):
     lang: LangCode
 
 
+class TranscriptIntakeRequest(BaseModel):
+    business_id: str
+    lang: LangCode
+    transcript: str = Field(min_length=1, max_length=5000)
+    asr_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    interaction_id: str | None = None
+
+
 class EvaluationRequest(BaseModel):
     business_id: str
     eval_date: date | None = None
@@ -78,3 +86,23 @@ class EscalationCreateRequest(BaseModel):
 class BusinessCreateResponse(BaseModel):
     business_id: str
     created_at: datetime
+
+
+class DecisionPackCreateRequest(BaseModel):
+    business_id: str
+    evaluation_id: str | None = None
+
+
+class DocumentVerifyRequest(BaseModel):
+    business_id: str
+    decision: Literal["VERIFIED", "REJECTED"]
+    reviewer: str = Field(min_length=1, max_length=128)
+    notes: str | None = Field(default=None, max_length=1000)
+
+
+class EscalationUpdateRequest(BaseModel):
+    business_id: str
+    status: Literal["OPEN", "UNDER_REVIEW", "RESOLVED", "CLOSED"]
+    assigned_reviewer: str | None = Field(default=None, min_length=1, max_length=128)
+    resolution_notes: str | None = Field(default=None, max_length=2000)
+    resolution_evidence: list[str] | None = None
