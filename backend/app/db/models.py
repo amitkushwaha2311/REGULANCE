@@ -343,10 +343,16 @@ class Escalation(Base):
         String(36), ForeignKey("decisions.decision_id", ondelete="RESTRICT", onupdate="CASCADE"), nullable=False
     )
     trigger_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="OPEN")  # OPEN | UNDER_REVIEW | RESOLVED | CLOSED
     summary: Mapped[str] = mapped_column(Text, nullable=False)
     conflicting_source_ids: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
     recommended_authority: Mapped[str] = mapped_column(Text, nullable=False)
+    assigned_reviewer: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    resolution_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    resolution_evidence: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now, onupdate=utc_now)
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     __table_args__ = (Index("idx_esc_profile_decision", "profile_id", "decision_id"),)
 
@@ -362,3 +368,25 @@ class AuditEvent(Base):
     actor: Mapped[str] = mapped_column(String(64), nullable=False)
     payload_masked: Mapped[dict] = mapped_column(JSON, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+
+class DecisionPack(Base):
+    __tablename__ = "decision_packs"
+
+    pack_id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_uuid)
+    profile_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("business_profiles.profile_id", ondelete="RESTRICT", onupdate="CASCADE"), nullable=False
+    )
+    decision_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("decisions.decision_id", ondelete="RESTRICT", onupdate="CASCADE"), nullable=False
+    )
+    pack_version: Mapped[str] = mapped_column(String(16), nullable=False, default="1.0.0")
+    normalized_facts_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    pack_sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    pack_json: Mapped[dict] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+    __table_args__ = (
+        Index("idx_decision_pack_profile_created", "profile_id", "created_at"),
+        Index("idx_decision_pack_decision_id", "decision_id"),
+    )

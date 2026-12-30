@@ -756,7 +756,9 @@
     }
 
     const initialHash = String(global.location.hash || '').replace(/^#/, '');
-    setScreen(SCREEN_TITLES[initialHash] ? initialHash : 'overview');
+    const initialParamScreen = new URLSearchParams(global.location.search || '').get('screen') || '';
+    const initialScreen = SCREEN_TITLES[initialParamScreen] ? initialParamScreen : (SCREEN_TITLES[initialHash] ? initialHash : 'overview');
+    setScreen(initialScreen);
 
     renderAll();
 

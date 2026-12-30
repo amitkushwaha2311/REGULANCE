@@ -48,6 +48,24 @@ def sanitize_untrusted_text(raw_text: str) -> str:
     return _INJECTION_PATTERNS.sub("[SANITIZED_UNTRUSTED_TEXT]", raw_text)[:2000]
 
 
+def derive_document_status(
+    requirement_applicability: str,
+    upload_presence: str,
+    validity_status: str,
+    review_decision: str | None = None,
+) -> str:
+    """Derive Phase 12 document status (REQUIRED, PROVIDED, VERIFIED, REJECTED, NOT_APPLICABLE)."""
+    if requirement_applicability == "INAPPLICABLE":
+        return "NOT_APPLICABLE"
+    if validity_status in {"INVALID", "EXPIRED", "UNREADABLE", "MISMATCHED"} or review_decision == "REJECTED":
+        return "REJECTED"
+    if review_decision == "VERIFIED" and upload_presence != "NOT_UPLOADED":
+        return "VERIFIED"
+    if upload_presence in {"UPLOADED", "DECLARED_READY"}:
+        return "PROVIDED"
+    return "REQUIRED"
+
+
 def derive_checklist_state(
     requirement_applicability: str,
     upload_presence: str,
@@ -146,15 +164,20 @@ def compute_document_checklist(db: Session, *, profile: BusinessProfile) -> list
             app = "UNRESOLVED"
 
         state = derive_checklist_state(app, presence, validity)
+        review_decision = (rec.extracted_meta or {}).get("review_decision") if rec else None
+        doc_status = derive_document_status(app, presence, validity, review_decision=review_decision)
         checklist.append(
             {
+                "doc_record_id": rec.doc_record_id if rec else None,
                 "doc_id": doc.doc_id,
                 "name": doc.name,
                 "requirement_applicability": app,
                 "upload_presence": presence,
                 "validity_status": validity,
                 "checklist_state": state,
+                "document_status": doc_status,
                 "provision_ref": doc.provision_id,
+                "review_provenance": (rec.extracted_meta or {}).get("review_provenance") if rec else None,
                 "warnings": (rec.extracted_meta or {}).get("warnings", []) if rec else [],
             }
         )
@@ -273,3 +296,40 @@ def record_document_submission(
     )
     db.commit()
     return rec
+
+
+def review_document_record(
+    db: Session,
+    *,
+    doc_record: DocumentRecord,
+    decision: str,
+    reviewer: str,
+    notes: str | None = None,
+) -> DocumentRecord:
+    """Explicitly verify or reject an uploaded/provided document without auto-verifying on upload."""
+    if doc_record.upload_presence == "NOT_UPLOADED":
+        raise ValueError("DOCUMENT_NOT_PROVIDED")
+    meta = dict(doc_record.extracted_meta or {})
+    meta["review_decision"] = decision
+    meta["review_provenance"] = {
+        "reviewer": reviewer,
+        "notes": notes,
+        "decision": decision,
+    }
+    if decision == "REJECTED":
+        doc_record.validity_status = "INVALID"
+    doc_record.extracted_meta = meta
+    doc_record.checklist_state = derive_checklist_state(
+        doc_record.requirement_applicability,
+        doc_record.upload_presence,
+        doc_record.validity_status,
+    )
+    log_audit_event(
+        db,
+        profile_id=doc_record.profile_id,
+        event_type="DOCUMENT_VERIFIED" if decision == "VERIFIED" else "DOCUMENT_REJECTED",
+        actor=reviewer,
+        payload={"doc_record_id": doc_record.doc_record_id, "doc_id": doc_record.doc_id, "decision": decision},
+    )
+    db.commit()
+    return doc_record

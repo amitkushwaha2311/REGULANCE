@@ -115,6 +115,28 @@ def validate_production_origin(origin: str, *, allow_local_in_prod: bool) -> Non
         raise ValueError(f"Production requires HTTPS origins (got '{origin}').")
 
 
+def validate_provider_endpoint_url(url: str, *, app_env: str, allow_local_in_prod: bool, name: str) -> None:
+    """Validate optional AI4Bharat HTTP endpoint URLs without exposing credentials."""
+    cleaned = url.strip()
+    if not cleaned:
+        return
+    if any(ch.isspace() for ch in cleaned):
+        raise ValueError(f"{name} must not contain whitespace.")
+    parsed = urlsplit(cleaned)
+    if parsed.scheme not in {"http", "https"}:
+        raise ValueError(f"{name} must use http:// or https:// scheme.")
+    if parsed.username is not None or parsed.password is not None or "@" in parsed.netloc:
+        raise ValueError(f"{name} must not embed credentials in URL.")
+    if parsed.query or parsed.fragment:
+        raise ValueError(f"{name} must not include query parameters or fragments.")
+    host = (parsed.hostname or "").lower()
+    if not host:
+        raise ValueError(f"{name} must include a valid hostname.")
+    is_local = host in _LOOPBACK_HOSTS
+    if app_env == "production" and parsed.scheme != "https" and not (is_local and allow_local_in_prod):
+        raise ValueError(f"Production requires HTTPS for {name}.")
+
+
 class Settings(BaseSettings):
     """Runtime configuration for REGULENS backend."""
 
@@ -136,16 +158,35 @@ class Settings(BaseSettings):
     max_doc_upload_bytes: int = 5 * 1024 * 1024  # 5 MB
     max_audio_upload_bytes: int = 10 * 1024 * 1024  # 10 MB
 
-    bhashini_api_base_url: str = "https://dhruva-api.bhashini.gov.in/services/inference/pipeline"
-    bhashini_user_id: str = ""
-    bhashini_ulca_api_key: str = ""
-    bhashini_inference_api_key: str = ""
+    ai4bharat_asr_url: str = ""
+    ai4bharat_nmt_url: str = ""
+    ai4bharat_tts_url: str = ""
+    ai4bharat_api_token: str = ""
+    ai4bharat_timeout_seconds: float = 5.0
+    ai4bharat_max_response_bytes: int = 2 * 1024 * 1024  # 2 MB
+    pdf_unicode_font_path: str = ""
 
     @model_validator(mode="after")
     def validate_production_safety(self) -> "Settings":
         """Validate proxy CIDRs, rate limits, DB URLs, and reject unsafe production defaults."""
         if self.rate_limit_rpm < 1:
             raise ValueError("RATE_LIMIT_RPM must be >= 1.")
+        if not (0.1 <= self.ai4bharat_timeout_seconds <= 60.0):
+            raise ValueError("AI4BHARAT_TIMEOUT_SECONDS must be between 0.1 and 60.0.")
+        if self.ai4bharat_max_response_bytes < 1024:
+            raise ValueError("AI4BHARAT_MAX_RESPONSE_BYTES must be >= 1024.")
+
+        for env_name, endpoint_val in (
+            ("AI4BHARAT_ASR_URL", self.ai4bharat_asr_url),
+            ("AI4BHARAT_NMT_URL", self.ai4bharat_nmt_url),
+            ("AI4BHARAT_TTS_URL", self.ai4bharat_tts_url),
+        ):
+            validate_provider_endpoint_url(
+                endpoint_val,
+                app_env=self.app_env,
+                allow_local_in_prod=self.allow_local_origins_in_production,
+                name=env_name,
+            )
 
         for entry in self.trusted_proxy_hosts:
             try:

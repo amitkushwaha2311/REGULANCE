@@ -522,20 +522,105 @@ html.is-dark {
   .reg-nav-cta { display: none; }
 }
 
-/* Contact Drawer Open State (Guaranteed visibility across all pages) */
-.section_contact.is-open {
+/* Contact Drawer Open State (Guaranteed visibility across all pages, light & dark) */
+.section_contact.is-open,
+.section_contact[style*="display: block"] {
   display: block !important;
   opacity: 1 !important;
   pointer-events: auto !important;
-  z-index: 9999 !important;
+  z-index: 10000 !important;
+  overflow-y: auto !important;
+  background: var(--reg-bg, #ececec) !important;
+  color: var(--reg-text, #111111) !important;
 }
 
-.section_contact.is-open .contact_component {
-  background: var(--reg-bg, #ececec);
-  color: var(--reg-text, #111111);
-  padding: 2.5rem;
+html.is-dark .section_contact.is-open,
+html.is-dark .section_contact[style*="display: block"] {
+  background: #141414 !important;
+  color: #ececec !important;
+}
+
+.section_contact.is-open .contact_background,
+.section_contact[style*="display: block"] .contact_background {
+  background-color: transparent !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.section_contact.is-open .padding-global,
+.section_contact[style*="display: block"] .padding-global {
+  position: relative;
+  z-index: 2;
+}
+
+.section_contact.is-open .contact_component,
+.section_contact[style*="display: block"] .contact_component {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+  background: transparent !important;
+  color: inherit !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 5.5rem 0 3rem !important;
   min-height: 100vh;
 }
+
+/* Fullscreen Menu Overlay (Guaranteed visibility & fit in light & dark) */
+.nav-menu.is-open,
+.nav-menu[style*="175%"] {
+  display: flex !important;
+  align-items: center !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 9950 !important;
+  overflow-y: auto !important;
+  background-color: #fafafa !important;
+  color: #111111 !important;
+}
+
+html.is-dark .nav-menu.is-open,
+html.is-dark .nav-menu[style*="175%"] {
+  background-color: #141414 !important;
+  color: #ececec !important;
+}
+
+.nav-menu.is-open .nav-menu_component,
+.nav-menu[style*="175%"] .nav-menu_component {
+  opacity: 1 !important;
+  transform: none !important;
+  height: auto !important;
+  padding: 5.5rem 0 3.5rem !important;
+}
+
+.nav-menu.is-open .nav-menu_link,
+.nav-menu[style*="175%"] .nav-menu_link {
+  transform: none !important;
+  opacity: 1 !important;
+  color: inherit !important;
+  font-size: clamp(2rem, 4.4vw, 4.5rem) !important;
+  line-height: 0.96 !important;
+}
+
+@media (max-width: 767px) {
+  .nav-menu.is-open .nav-menu_component,
+  .nav-menu[style*="175%"] .nav-menu_component {
+    grid-template-columns: 1fr !important;
+    gap: 0.65rem !important;
+  }
+  .nav-menu.is-open .nav-menu_link,
+  .nav-menu[style*="175%"] .nav-menu_link {
+    font-size: clamp(1.75rem, 8vw, 2.75rem) !important;
+  }
+  .nav-menu_link_wrapper {
+    gap: 0.75rem !important;
+  }
+}
+
+.nav-menu_visual.is-home { background-image: url('../assets/editorial/snacks-manufacturing.jpg') !important; }
+.nav-menu_visual.is-services { background-image: url('../assets/editorial/regulatory-documents.jpg') !important; }
+.nav-menu_visual.is-studio { background-image: url('../assets/editorial/msme-workflow.jpg') !important; }
+.nav-menu_visual.is-resources { background-image: url('../assets/editorial/namkeen-packaging.jpg') !important; }
 
 /* REGULENS Logo Preloader Intro */
 .reg-preloader-stage {
@@ -551,6 +636,41 @@ html.is-dark {
   gap: 1rem;
   pointer-events: all;
   overflow: hidden;
+}
+
+.reg-preloader-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.reg-preloader-fallback {
+  position: relative;
+  z-index: 2;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.reg-preloader-stage.is-fallback .reg-preloader-video {
+  display: none;
+}
+
+.reg-preloader-stage.is-fallback .reg-preloader-fallback {
+  display: flex;
+}
+
+.reg-preloader-skip {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 3;
 }
 
 .reg-preloader-wordmark {
@@ -572,7 +692,90 @@ html.is-dark {
   color: var(--reg-blue, #2563eb);
 }
 
+/* Compact Quick Navigation & Scroll Optimization */
+.reg-quick-nav {
+  position: sticky;
+  top: 3.4rem;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1.25rem;
+  background: rgba(236, 236, 236, 0.94);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(17, 17, 17, 0.12);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+html.is-dark .reg-quick-nav {
+  background: rgba(20, 20, 20, 0.94);
+  border-color: rgba(236, 236, 236, 0.14);
+}
+
+.reg-quick-link {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(17, 17, 17, 0.18);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+html.is-dark .reg-quick-link {
+  border-color: rgba(236, 236, 236, 0.2);
+}
+
+.reg-quick-link:hover,
+.reg-quick-link.is-primary {
+  background: var(--reg-blue, #2563eb);
+  border-color: var(--reg-blue, #2563eb);
+  color: #ffffff;
+}
+
 /* Rich Editorial Homepage Media & Journey Cards */
+
+/* Compact vertical rhythm & CLS prevention on homepage */
+body[data-page="home"] .section_hero .hero_component.is-home {
+  min-height: 74vh !important;
+  padding-top: 5.2rem !important;
+  padding-bottom: 2rem !important;
+}
+
+body[data-page="home"] .section_home-video,
+body[data-page="home"] .section_home-intro,
+body[data-page="home"] .reg-onboard-section,
+body[data-page="home"] .section_latest,
+body[data-page="home"] .section_home-services,
+body[data-page="home"] .section_home-clients {
+  padding-top: 2.25rem !important;
+  padding-bottom: 2.25rem !important;
+  min-height: auto !important;
+  height: auto !important;
+}
+
+body[data-page="home"] .reg-editorial-frame {
+  aspect-ratio: 16 / 9;
+  max-height: 460px;
+}
+
+body[data-page="home"] .reg-editorial-tile img {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+body[data-page="home"] .footer {
+  padding-top: 2.5rem !important;
+  padding-bottom: 2rem !important;
+  min-height: auto !important;
+}
 .reg-editorial-frame {
   border: 1px solid var(--reg-border);
   background: var(--reg-card);
